@@ -642,6 +642,9 @@ mgmt
 scitex/writer/*
 !scitex/writer/.gitkeep
 
+### Project-specific exceptions ###
+!docs/*.png
+
 # SciTeX cache files (all regenerable)
 scitex/cache/
 
