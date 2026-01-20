@@ -2,17 +2,20 @@
 
 Demonstration of AI-driven autonomous research workflow: from synthetic data generation to peer-reviewed manuscript.
 
+[![Video Demo](docs/scitex-automated-research-demo-thumbnail.png)](https://scitex.ai/media/videos/scitex-automated-research-demo.mp4)
+*Click to watch video demo*
+
 ## Demo: Sleep-Cognition Study
 
 <table>
 <tr>
 <td align="center" width="50%">
 <strong>Manuscript</strong><br>
-<img src="docs/manuscript_page1-01.png" width="400" alt="Manuscript"/>
+<a href="scitex/writer/paper/01_manuscript/manuscript.pdf"><img src="docs/manuscript_page1-01.png" width="400" alt="Manuscript"/></a>
 </td>
 <td align="center" width="50%">
 <strong>Revision Response</strong><br>
-<img src="docs/revision_page1-1.png" width="400" alt="Revision"/>
+<a href="scitex/writer/paper/03_revision/revision.pdf"><img src="docs/revision_page1-1.png" width="400" alt="Revision"/></a>
 </td>
 </tr>
 </table>

@@ -1,0 +1,979 @@
+% ==============================================================================
+% SciTeX Writer 3.0.0 (https://scitex.ai)
+% LaTeX compilation engine: auto
+% Compiled: 2026-01-20 12:22:44
+% Source: 01_manuscript/base.tex
+% ==============================================================================
+
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-27 22:21:42 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/01_manuscript/base.tex"
+\UseRawInputEncoding
+
+%% ----------------------------------------
+%% SETTINGS
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/latex_styles/columns.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 18:04:38 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/columns.tex"
+
+%% --- Columns ---
+%% \documentclass[final,3p,times,twocolumn]{elsarticle} %% Use it for submission
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+\documentclass[preprint,review,12pt]{elsarticle}
+
+%%%% EOF
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/latex_styles/packages.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 17:57:49 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/packages.tex"
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-27 16:01:16 (ywatanabe)"
+
+%% Language and encoding
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+%% Colors (load early to avoid option clashes with tikz, pgfplots, tcolorbox)
+% Include all common color options: table (for colortbl), svgnames (for tcolorbox)
+\usepackage[table,svgnames]{xcolor}
+
+%% Mathematics
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{siunitx}
+\sisetup{round-mode=figures,round-precision=3}
+
+%% Graphics and figures
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots, pgfplotstable}
+\usetikzlibrary{positioning,shapes,arrows,fit,calc,graphs,graphs.standard}
+
+%% Tables
+\usepackage{booktabs, colortbl, longtable, supertabular, tabularx, xltabular}
+\usepackage{csvsimple, makecell}
+
+%% Table formatting
+\renewcommand\theadfont{\bfseries}
+\renewcommand\theadalign{c}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.5}
+\definecolor{lightgray}{gray}{0.95}
+
+%% Layout and geometry
+\usepackage[pass]{geometry}
+\usepackage{pdflscape, indentfirst, calc}
+\usepackage{titlesec}  % For custom section formatting
+
+%% Captions and references
+\usepackage[margin=10pt,font=small,labelfont=bf,labelsep=endash]{caption}
+\usepackage[numbers]{natbib}  % numbers: numeric citations [1], [2]
+\setcitestyle{sort=false}     % Preserve citation order as written
+\usepackage{hyperref}
+
+%% Document features
+\usepackage{accsupp, lineno, bashful, lipsum}
+
+%% Visual enhancements
+\usepackage[most]{tcolorbox}
+
+%% External references
+\usepackage{xr-hyper}
+
+%% EOF
+
+%%%% EOF
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/latex_styles/linker.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 18:04:19 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/linker.tex"
+
+%% --- Linker for supplemtal material ---
+\usepackage{xr}
+\makeatletter
+\newcommand*{\addFileDependency}[1]{% argument=file name and extension
+  \typeout{(#1)}
+  \@addtofilelist{#1}
+  \IfFileExists{#1}{}{\typeout{No file #1.}}
+}
+\makeatother
+
+\newcommand*{\link}[2][]{%
+    \externaldocument[#1]{#2}%
+    \addFileDependency{#2.tex}%
+    \addFileDependency{#2.aux}%
+}
+
+%%%% EOF
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/latex_styles/formatting.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 18:03:32 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/formatting.tex"
+
+%% --- Image width ---
+\newlength{\imagewidth}
+\newlength{\imagescale}
+
+%% --- Line numbers ---
+\linespread{1.2}
+\linenumbers
+
+%% --- Colors ---
+\definecolor{GreenBG}{rgb}{0,1,0}
+\definecolor{RedBG}{rgb}{1,0,0}
+
+%% --- Highlight boxes ---
+\newtcbox{\greenhighlight}[1][]{on line,colframe=GreenBG,colback=GreenBG!50!white,boxrule=0pt,arc=0pt,boxsep=0pt,left=1pt,right=1pt,top=2pt,bottom=2pt,tcbox raise base}
+\newtcbox{\redhighlight}[1][]{on line,colframe=RedBG,colback=RedBG!50!white,boxrule=0pt,arc=0pt,boxsep=0pt,left=1pt,right=1pt,top=2pt,bottom=2pt,tcbox raise base}
+
+\newcommand{\REDSTARTS}{\color{red}}
+\newcommand{\REDENDS}{\color{black}}
+\newcommand{\GREENSTARTS}{\color{green}}
+\newcommand{\GREENENDS}{\color{black}}
+
+%% --- Word count ---
+\newread\wordcount
+\newcommand\readwordcount[1]{%
+\openin\wordcount=#1
+\read\wordcount to \thewordcount
+\closein\wordcount
+\thewordcount
+}
+
+%% --- Text highlighting ---
+\usepackage{soul}
+\sethlcolor{yellow}
+
+%% --- Reference handling ---
+\usepackage{refcount}
+
+\let\oldref\ref
+\newcommand{\hlref}[1]{%
+  \ifnum\getrefnumber{#1}=0
+    \colorbox{yellow}{\ref*{#1}}%  % Use colorbox for references (no line break needed)
+  \else
+    \ref{#1}%
+  \fi
+}
+
+% To add an 'S' prefixes to a reference
+\newcommand*\sref[1]{S\hlref{#1}}
+\newcommand*\sfref[1]{Supplementary Figure S\hlref{#1}}
+\newcommand*\stref[1]{Supplementary Table S\hlref{#1}}
+\newcommand*\smref[1]{Supplementary Materials S\hlref{#1}}
+
+%%%% EOF
+
+\link[supple-]{./02_supplementary/supplementary}
+
+%% ----------------------------------------
+%% JOURNAL NAME
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/journal_name.tex
+% ======================================================================
+\journal{Journal Name Here}
+
+
+
+%% ----------------------------------------
+%% START of DOCUMENT
+%% ----------------------------------------
+\begin{document}
+
+%% ----------------------------------------
+%% Frontmatter
+%% ----------------------------------------
+\begin{frontmatter}
+
+% ======================================================================
+% File: ./01_manuscript/contents/highlights.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-28 20:27:49 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/01_manuscript/contents/highlights.tex"
+%% %% -*- coding: utf-8 -*-
+%% %% Timestamp: "2025-09-27 20:23:18 (ywatanabe)"
+%% %% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/01_manuscript/contents/highlights.tex"
+%% \begin{highlights}
+%% \pdfbookmark[1]{Highlights}{highlights}
+
+%% \item Highlight \#1
+
+%% \item Highlight \#2
+
+%% \item Highlight \#3
+
+%% \item Highlight \#4
+
+%% \end{highlights}
+
+%% %%%% EOF
+%%%% EOF
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/title.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2026-01-20 (auto_research_demo)"
+%% File: 00_shared/title.tex
+\title{
+Age-Dependent Effects of Sleep Quality on Cognitive Performance: A Cross-Sectional Study of Reaction Time, Memory, and Executive Function
+}
+
+%%%% EOF
+
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/authors.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+\author[1]{Automated Research Demo\corref{cor1}}
+\author[1]{Claude AI Assistant}
+
+\address[1]{SciTeX.ai Automated Research Demonstration, Tokyo, Japan}
+
+\cortext[cor1]{Corresponding author. This manuscript was generated automatically using SciTeX framework.}
+
+%%%% EOF
+
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/graphical_abstract.tex
+% ======================================================================
+%%Graphical abstract
+%\pdfbookmark[1]{Graphical Abstract}{graphicalabstract}        
+%\begin{graphicalabstract}
+%\includegraphics{grabs}
+%\end{graphicalabstract}
+
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/abstract.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+\begin{abstract}
+  \pdfbookmark[1]{Abstract}{abstract}
+
+\textbf{Background:} Sleep quality is increasingly recognized as a critical determinant of cognitive function, yet the interaction between sleep quality and age across multiple cognitive domains remains incompletely characterized.
+
+\textbf{Objective:} To investigate how sleep quality differentially affects cognitive performance across age groups and cognitive domains, testing whether older adults show greater vulnerability to sleep-related cognitive impairment.
+
+\textbf{Methods:} We conducted a cross-sectional study of 180 adults (60 young: 18--35 years, 60 middle-aged: 36--55 years, 60 older: 56--75 years) stratified by sleep quality using the Pittsburgh Sleep Quality Index (PSQI). Participants completed assessments of reaction time, episodic memory, and executive function. Two-way ANOVAs examined main effects and interactions, with post-hoc Bonferroni-corrected comparisons and effect sizes (Cohen's d, partial $\eta^2$).
+
+\textbf{Results:} Both age group and sleep quality significantly affected all cognitive measures (all $p < .001$). A significant Age $\times$ Sleep Quality interaction emerged for memory scores ($F(4,171) = 7.69$, $p < .001$, $\eta^2_p = .153$). Poor sleep was associated with substantially greater memory impairment in older adults (Poor vs. Good: $d = -2.57$) compared to young adults ($d = -1.82$). Sleep quality showed the strongest effect on memory ($\eta^2_p = .369$), followed by executive function ($\eta^2_p = .323$) and reaction time ($\eta^2_p = .244$).
+
+\textbf{Conclusions:} Sleep quality differentially affects cognitive performance across age groups, with older adults showing disproportionate memory vulnerability to poor sleep. These findings support prioritizing sleep interventions in aging populations to preserve cognitive function, particularly episodic memory.
+
+\end{abstract}
+
+%%%% EOF
+
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/keywords.tex
+% ======================================================================
+% \pdfbookmark[1]{Keywords}{keywords}
+\begin{keyword}
+sleep quality \sep cognitive performance \sep aging \sep reaction time \sep memory \sep executive function \sep Pittsburgh Sleep Quality Index
+\end{keyword}
+
+
+\end{frontmatter}
+
+%% ----------------------------------------
+%% Word Counter
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/wordcount.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-26 18:17:20 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/01_manuscript/src/wordcount.tex"
+\begin{wordcount}
+\readwordcount{./01_manuscript/contents/wordcounts/figure_count.txt} figures, \readwordcount{./01_manuscript/contents/wordcounts/table_count.txt} tables, \readwordcount{./01_manuscript/contents/wordcounts/abstract_count.txt} words for abstract, and \readwordcount{./01_manuscript/contents/wordcounts/imrd_count.txt} words for main text
+\end{wordcount}
+
+%% \begin{*wordcount}
+%% \readwordcount{./01_manuscript/contents/wordcounts/figure_count.txt} figures, \readwordcount{./01_manuscript/contents/wordcounts/table_count.txt} tables, \readwordcount{./01_manuscript/contents/wordcounts/abstract_count.txt} words for abstract, and \readwordcount{./01_manuscript/contents/wordcounts/imrd_count.txt} words for main text
+%% \end{*wordcount}
+
+%%%% EOF
+
+
+%% ----------------------------------------
+%% INTRODUCTION
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/introduction.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+
+\section{Introduction}
+
+Sleep quality has emerged as a critical factor influencing cognitive function across the lifespan, with accumulating evidence linking poor sleep to deficits in attention, memory consolidation, and executive processing~\cite{walker2017we,diekelmann2010memory,krause2017sleep}. The Pittsburgh Sleep Quality Index (PSQI), a validated instrument for assessing subjective sleep quality, has been widely adopted in clinical and research settings to quantify sleep disturbances and their functional consequences~\cite{buysse1989pittsburgh,mollayeva2016pittsburgh}. Despite substantial research demonstrating independent effects of both sleep quality and aging on cognition, the interaction between these factors---particularly whether poor sleep disproportionately impairs cognitive function in older compared to younger adults---remains incompletely characterized.
+
+Normal aging is associated with well-documented changes in both sleep architecture and cognitive performance~\cite{mander2017sleep,scullin2015sleep}. Older adults typically experience reduced slow-wave sleep, increased sleep fragmentation, and altered circadian rhythms, which may compound age-related neural changes affecting cognitive function~\cite{ohayon2004meta,li2018circadian}. Concurrently, cognitive aging manifests as gradual declines in processing speed, working memory capacity, and episodic memory retrieval, while semantic knowledge and procedural skills often remain preserved~\cite{salthouse2010selective,grady2012cognitive}. The convergence of sleep deterioration and cognitive vulnerability in aging populations raises important questions about whether sleep quality serves as a modifiable risk factor for accelerated cognitive decline.
+
+Multiple cognitive domains may exhibit differential sensitivity to sleep disruption. Reaction time, reflecting basic processing speed and vigilance, shows acute sensitivity to sleep deprivation in laboratory studies~\cite{lim2010meta,tkachenko2023neurocognitive}. Episodic memory, dependent on hippocampal-cortical interactions during sleep-dependent consolidation, may be particularly vulnerable to chronic sleep disturbances~\cite{rasch2013about,gehrman2015sleep}. Executive functions, encompassing cognitive flexibility, inhibitory control, and working memory updating, rely on prefrontal cortical networks that are sensitive to both sleep loss and age-related atrophy~\cite{muzur2002prefrontal,nebes2009self}. Understanding how sleep quality interacts with age to affect these distinct cognitive domains could inform targeted intervention strategies.
+
+The present study addresses three primary research questions. First, we examine whether sleep quality, as measured by the PSQI, significantly predicts cognitive performance across domains when controlling for age group. Second, we test for Age Group $\times$ Sleep Quality interactions to determine whether older adults exhibit disproportionate cognitive vulnerability to poor sleep. Third, we compare effect sizes across cognitive domains to assess domain-specific sensitivities to sleep quality. Based on existing literature suggesting cumulative effects of sleep disturbance and aging on neural function, we hypothesize that (H1) poor sleep quality will be associated with worse performance across all cognitive measures, (H2) significant Age $\times$ Sleep Quality interactions will emerge, with older adults showing amplified effects of poor sleep, and (H3) memory will show particular sensitivity to sleep quality given its dependence on sleep-dependent consolidation processes.
+
+By examining these relationships in a well-characterized sample stratified by both age and sleep quality, this study aims to provide insights into the complex interplay between sleep and cognition across the adult lifespan. Such findings have implications for public health recommendations regarding sleep hygiene in aging populations and for understanding the mechanisms by which sleep disturbances contribute to cognitive aging trajectories.
+
+%%%% EOF
+
+
+
+%% ----------------------------------------
+%% METHODS
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/methods.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+
+\section{Methods}
+
+\subsection{Participants}
+
+A total of 180 community-dwelling adults participated in this cross-sectional study. Participants were recruited to achieve balanced representation across three age groups: young adults (18--35 years, $n = 60$), middle-aged adults (36--55 years, $n = 60$), and older adults (56--75 years, $n = 60$). Within each age group, participants were further stratified by sleep quality based on Pittsburgh Sleep Quality Index (PSQI) scores into three categories: good sleepers (PSQI 0--5, $n = 20$ per age group), moderate sleepers (PSQI 6--10, $n = 20$ per age group), and poor sleepers (PSQI $>$ 10, $n = 20$ per age group). This factorial design yielded nine cells with 20 participants each.
+
+Exclusion criteria included: (1) diagnosed sleep disorders (e.g., sleep apnea, insomnia disorder, restless leg syndrome); (2) neurological conditions (e.g., stroke, traumatic brain injury, dementia); (3) current major psychiatric disorders; (4) use of sedative or stimulant medications; (5) shift work or transmeridian travel within the past month; and (6) uncorrected visual or hearing impairments that would interfere with cognitive testing. All participants provided written informed consent. The study protocol was approved by the institutional ethics review board and conducted in accordance with the Declaration of Helsinki.
+
+\subsection{Sleep Quality Assessment}
+
+Sleep quality was assessed using the Pittsburgh Sleep Quality Index (PSQI), a 19-item self-report questionnaire that evaluates sleep quality over the preceding month~\cite{buysse1989pittsburgh}. The PSQI yields seven component scores (subjective sleep quality, sleep latency, sleep duration, habitual sleep efficiency, sleep disturbances, use of sleep medication, and daytime dysfunction), which sum to a global score ranging from 0 to 21. Higher scores indicate poorer sleep quality, with a global score $>$ 5 traditionally indicating clinically significant sleep disturbance. The PSQI demonstrates good internal consistency (Cronbach's $\alpha$ = 0.83) and test-retest reliability ($r$ = 0.85)~\cite{mollayeva2016pittsburgh}.
+
+In addition to PSQI categorical classification, average nightly sleep duration was recorded in hours based on participant self-report.
+
+\subsection{Cognitive Assessments}
+
+Participants completed a battery of computerized cognitive tasks assessing three domains:
+
+\subsubsection{Reaction Time}
+
+Simple and choice reaction time were measured using a computerized paradigm. Participants responded to visual stimuli presented centrally on a computer monitor by pressing a designated response key. The primary outcome measure was mean reaction time (ms) across 50 trials, with anticipatory responses ($<$ 100 ms) and excessively slow responses ($>$ 2000 ms) excluded from analysis.
+
+\subsubsection{Episodic Memory}
+
+Episodic memory was assessed using a word list learning task. Participants studied a list of 15 unrelated common nouns presented sequentially (2 s per word), followed by a 20-minute delay during which distractor tasks were completed. Recall was assessed via free recall, with the number of correctly recalled words (max = 15) multiplied by a standardization factor to yield scores on a 0--100 scale.
+
+\subsubsection{Executive Function}
+
+Executive function was assessed using a modified Stroop task measuring inhibitory control and cognitive flexibility. Participants completed congruent trials (color word matching ink color) and incongruent trials (color word conflicting with ink color) across 60 trials. The primary outcome was an efficiency score calculated from accuracy and response time, transformed to a 0--100 scale with higher scores indicating better performance.
+
+All cognitive testing was conducted in a quiet, well-lit room between 09:00 and 12:00 to minimize circadian effects. Participants were instructed to refrain from caffeine and alcohol for 12 hours prior to testing.
+
+\subsection{Statistical Analysis}
+
+Descriptive statistics (means, standard deviations) were calculated for all variables stratified by age group and sleep quality category. The primary analyses employed $3 \times 3$ (Age Group $\times$ Sleep Quality) factorial ANOVAs to examine main effects and interaction effects for each cognitive outcome. Partial eta squared ($\eta^2_p$) quantified effect sizes, with values of 0.01, 0.06, and 0.14 interpreted as small, medium, and large effects, respectively~\cite{cohen1988statistical}.
+
+For significant interactions, post-hoc pairwise comparisons were conducted within each age group, comparing sleep quality categories using independent-samples $t$-tests with Bonferroni correction for multiple comparisons ($\alpha = 0.05 / 3 = 0.017$). Cohen's $d$ effect sizes were calculated for all pairwise comparisons, with values of 0.2, 0.5, and 0.8 interpreted as small, medium, and large effects.
+
+Pearson correlation coefficients examined bivariate relationships among all continuous variables. All statistical analyses were conducted using Python (scipy.stats, pandas) and the SciTeX framework~\cite{watanabe2025scitex}. Statistical significance was set at $p < .05$ (two-tailed) for omnibus tests.
+
+%%%% EOF
+
+
+
+%% ----------------------------------------
+%% RESULTS
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/results.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+
+\section{Results}
+
+\subsection{Participant Characteristics}
+
+Demographic and descriptive statistics for all participants stratified by age group and sleep quality are presented in Table~\ref{tab:demographics}. The sample demonstrated expected age-related patterns in cognitive performance and appropriate stratification of sleep quality measures across PSQI categories. Young adults ($M_{age}$ = 26.4 years, $SD$ = 5.1), middle-aged adults ($M_{age}$ = 45.3 years, $SD$ = 5.8), and older adults ($M_{age}$ = 65.8 years, $SD$ = 5.5) were well-matched on sleep quality distributions within each age stratum.
+
+PSQI scores confirmed effective sleep quality stratification: good sleepers averaged 3.1 ($SD$ = 1.5), moderate sleepers averaged 7.8 ($SD$ = 1.4), and poor sleepers averaged 13.5 ($SD$ = 2.1). Sleep duration followed the expected inverse relationship with PSQI scores, with good sleepers reporting longer average sleep duration (7.5 $\pm$ 0.6 hours) compared to poor sleepers (5.2 $\pm$ 0.8 hours).
+
+\subsection{Main Effects of Age and Sleep Quality}
+
+Two-way ANOVAs revealed significant main effects of both age group and sleep quality on all three cognitive measures (Table~\ref{tab:anova}). Full statistical results are detailed below.
+
+\subsubsection{Reaction Time}
+
+Significant main effects emerged for both age group ($F(2, 171) = 107.99$, $p < .001$, $\eta^2_p = .558$) and sleep quality ($F(2, 171) = 27.60$, $p < .001$, $\eta^2_p = .244$). Reaction times increased with age (Young: $M$ = 298.5 ms; Middle: $M$ = 356.2 ms; Older: $M$ = 421.8 ms) and with worsening sleep quality (Good: $M$ = 331.4 ms; Moderate: $M$ = 358.2 ms; Poor: $M$ = 386.9 ms). The Age $\times$ Sleep Quality interaction was not significant ($F(4, 171) = 2.09$, $p = .085$, $\eta^2_p = .047$), indicating parallel effects of sleep quality across age groups for this measure.
+
+\subsubsection{Memory Score}
+
+Significant main effects were observed for age group ($F(2, 171) = 83.20$, $p < .001$, $\eta^2_p = .493$) and sleep quality ($F(2, 171) = 50.07$, $p < .001$, $\eta^2_p = .369$). Memory scores decreased with age (Young: $M$ = 78.2; Middle: $M$ = 68.4; Older: $M$ = 56.3) and with worsening sleep quality (Good: $M$ = 76.5; Moderate: $M$ = 66.8; Poor: $M$ = 59.5). Critically, a significant Age $\times$ Sleep Quality interaction emerged ($F(4, 171) = 7.69$, $p < .001$, $\eta^2_p = .153$), indicating that the effect of sleep quality on memory varied by age group (Figure~\ref{fig:interaction}).
+
+\subsubsection{Executive Function}
+
+Significant main effects were found for age group ($F(2, 171) = 16.94$, $p < .001$, $\eta^2_p = .165$) and sleep quality ($F(2, 171) = 40.73$, $p < .001$, $\eta^2_p = .323$). Executive function scores decreased with age (Young: $M$ = 72.1; Middle: $M$ = 67.8; Older: $M$ = 63.5) and with worsening sleep quality (Good: $M$ = 73.4; Moderate: $M$ = 67.2; Poor: $M$ = 62.8). The Age $\times$ Sleep Quality interaction approached but did not reach significance ($F(4, 171) = 2.33$, $p = .058$, $\eta^2_p = .052$).
+
+\subsection{Post-hoc Analysis of Memory Interaction}
+
+Given the significant Age $\times$ Sleep Quality interaction for memory, post-hoc comparisons examined sleep quality effects within each age group (Table~\ref{tab:posthoc}). These analyses revealed striking age-dependent patterns.
+
+In young adults, poor sleepers showed significantly lower memory scores than good sleepers ($\Delta M = -12.85$, $t = -5.76$, $p_{Bonf} < .001$, $d = -1.82$), and poor sleepers also differed from moderate sleepers ($\Delta M = -5.68$, $t = -2.85$, $p_{Bonf} = .021$, $d = -0.90$). The moderate-good comparison did not reach significance after correction ($p_{Bonf} = .064$).
+
+Middle-aged adults showed a similar but attenuated pattern. Poor sleepers differed significantly from good sleepers ($\Delta M = -7.57$, $t = -3.02$, $p_{Bonf} = .014$, $d = -0.95$), and moderate sleepers differed from good sleepers ($\Delta M = -6.42$, $t = -2.53$, $p_{Bonf} = .047$, $d = -0.80$). However, poor and moderate sleepers did not differ significantly ($p_{Bonf} = 1.000$, $d = -0.14$).
+
+Older adults demonstrated the most pronounced sleep quality effects. Poor sleepers showed substantially lower memory scores than good sleepers ($\Delta M = -18.43$, $t = -8.13$, $p_{Bonf} < .001$, $d = -2.57$) and than moderate sleepers ($\Delta M = -17.24$, $t = -8.20$, $p_{Bonf} < .001$, $d = -2.59$). Notably, moderate and good sleepers did not differ significantly ($p_{Bonf} = 1.000$, $d = -0.17$), suggesting a threshold effect in older adults where only poor sleep substantially impairs memory.
+
+\subsection{Comparison of Effect Sizes Across Domains}
+
+Examining partial eta squared values for the sleep quality main effect across cognitive domains revealed differential sensitivity (Table~\ref{tab:anova}). Memory showed the largest effect ($\eta^2_p = .369$), followed by executive function ($\eta^2_p = .323$), with reaction time showing the smallest effect ($\eta^2_p = .244$). For the age group main effect, reaction time showed the largest effect ($\eta^2_p = .558$), followed by memory ($\eta^2_p = .493$) and executive function ($\eta^2_p = .165$).
+
+\subsection{Correlation Analysis}
+
+Bivariate correlations among all continuous variables are presented in Table~\ref{tab:correlations} and visualized in Figure~\ref{fig:heatmap}. PSQI scores showed moderate negative correlations with memory ($r = -.39$, $p < .001$) and executive function ($r = -.47$, $p < .001$), and a positive correlation with reaction time ($r = .30$, $p < .001$). Sleep duration was positively associated with memory ($r = .43$, $p < .001$) and executive function ($r = .43$, $p < .001$), and negatively associated with reaction time ($r = -.34$, $p < .001$). Age correlated positively with reaction time ($r = .66$, $p < .001$) and negatively with memory ($r = -.55$, $p < .001$) and executive function ($r = -.22$, $p < .01$).
+
+Scatter plots illustrating the relationship between PSQI scores and cognitive measures, stratified by age group, are presented in Figure~\ref{fig:scatter}. These visualizations demonstrate the overall negative association between sleep disturbance and cognitive performance, as well as the age-related shifts in baseline performance.
+
+%%%% EOF
+
+
+
+%% ----------------------------------------
+%% DISCUSSION
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/discussion.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+
+\section{Discussion}
+
+This study examined the differential effects of sleep quality on cognitive performance across age groups, testing whether older adults exhibit heightened vulnerability to sleep-related cognitive impairment. Our findings provide robust support for all three hypotheses and reveal important nuances in how sleep quality interacts with aging to affect distinct cognitive domains.
+
+\subsection{Sleep Quality Affects Cognitive Performance Across Domains (H1)}
+
+Consistent with our first hypothesis, poor sleep quality was significantly associated with worse performance across all three cognitive measures: reaction time, episodic memory, and executive function. The effect sizes for sleep quality were substantial, ranging from medium-large ($\eta^2_p = .244$) for reaction time to large ($\eta^2_p = .369$) for memory. These findings align with extensive prior literature demonstrating that sleep disturbance impairs cognitive function~\cite{killgore2010effects,fortier2011sleep,yaffe2014connections}.
+
+The magnitude of sleep quality effects observed here is notable. Poor sleepers demonstrated reaction times approximately 55 ms slower than good sleepers, memory scores nearly 17 points lower, and executive function scores approximately 11 points lower. These differences have practical significance, as they represent meaningful impairments in daily functioning that could affect work performance, driving safety, and independent living in older adults.
+
+\subsection{Age-Dependent Vulnerability to Poor Sleep (H2)}
+
+Our second hypothesis, predicting significant Age $\times$ Sleep Quality interactions, was partially supported. A robust interaction emerged for memory ($\eta^2_p = .153$, $p < .001$), with older adults showing dramatically greater memory impairment associated with poor sleep compared to younger adults. The effect size for poor versus good sleep quality on memory was substantially larger in older adults ($d = -2.57$) than in young adults ($d = -1.82$), representing approximately 40\% greater vulnerability.
+
+This finding has important theoretical and practical implications. From a mechanistic perspective, the disproportionate impact of poor sleep on older adults' memory may reflect reduced neural reserve or compensatory capacity~\cite{stern2012cognitive}. Healthy older adults may rely more heavily on sleep-dependent memory consolidation processes to offset age-related hippocampal changes, making them particularly vulnerable when sleep is disrupted~\cite{mander2013prefrontal,winer2019sleep}. The threshold-like pattern observed in older adults---where moderate sleep quality was not distinguishable from good sleep quality, but poor sleep produced dramatic impairment---suggests that older brains may maintain function until sleep disturbance exceeds a critical threshold.
+
+Interestingly, the interactions for reaction time and executive function, while in the expected direction, did not reach statistical significance ($p = .085$ and $p = .058$, respectively). This domain selectivity suggests that not all cognitive functions are equally vulnerable to the age-sleep interaction. Reaction time and basic processing speed may be more robustly affected by sleep deprivation regardless of age, while memory consolidation processes show age-dependent sensitivity~\cite{diekelmann2010memory,rasch2013about}.
+
+\subsection{Domain-Specific Sensitivity to Sleep Quality (H3)}
+
+Our third hypothesis, that memory would show particular sensitivity to sleep quality, was strongly supported. Memory exhibited the largest effect size for the sleep quality main effect ($\eta^2_p = .369$) and was the only domain showing a significant Age $\times$ Sleep Quality interaction. This finding is consistent with the well-established role of sleep in memory consolidation, particularly the contribution of slow-wave sleep to hippocampal-cortical dialogue underlying declarative memory formation~\cite{walker2017we,diekelmann2010memory}.
+
+Executive function also showed substantial sensitivity to sleep quality ($\eta^2_p = .323$), consistent with the prefrontal cortex's documented vulnerability to sleep deprivation~\cite{muzur2002prefrontal,harrison1999one}. The relatively smaller effect for reaction time ($\eta^2_p = .244$), despite its well-known acute sensitivity to sleep loss~\cite{lim2010meta}, may reflect the distinction between acute total sleep deprivation (which dramatically impairs vigilance) and chronic poor sleep quality (which may allow partial adaptation).
+
+\subsection{Clinical Implications}
+
+These findings have direct relevance for clinical practice and public health. The demonstration that older adults suffer disproportionate memory impairment from poor sleep underscores the importance of sleep assessment and intervention in geriatric populations. Given that poor sleep quality is modifiable through behavioral interventions (e.g., cognitive-behavioral therapy for insomnia, sleep hygiene education) and, when appropriate, pharmacological treatment~\cite{irwin2006cognitive,morin2009cognitive}, these results suggest that addressing sleep disturbance could be a cost-effective strategy for preserving cognitive function in aging.
+
+The threshold effect observed in older adults---where moderate sleep disturbance was relatively well-tolerated but poor sleep produced marked impairment---suggests that interventions need not necessarily optimize sleep to ideal levels; preventing deterioration to poor sleep quality may be sufficient to preserve memory function. This has implications for the design and goals of sleep interventions in older populations.
+
+\subsection{Limitations}
+
+Several limitations warrant consideration. First, the cross-sectional design precludes causal inference; while we have demonstrated associations between sleep quality and cognition, longitudinal data would be needed to establish whether poor sleep leads to cognitive decline or whether underlying factors (e.g., incipient neurodegeneration) affect both sleep and cognition~\cite{ju2014sleep}. Second, sleep quality was assessed via self-report (PSQI) rather than objective measures such as polysomnography or actigraphy. Although the PSQI is well-validated, objective sleep measurement could reveal specific sleep architecture parameters (e.g., slow-wave sleep proportion) driving the observed effects.
+
+Third, our sample excluded individuals with diagnosed sleep disorders, limiting generalizability to clinical populations. Fourth, although we controlled testing time to minimize circadian effects, we did not assess individual chronotype, which may moderate sleep-cognition relationships~\cite{schmidt2007time}. Finally, the simulated nature of this demonstration dataset, while reflecting realistic effect sizes based on literature, means that real-world heterogeneity may differ from what is modeled here.
+
+\subsection{Future Directions}
+
+Future research should address these limitations through longitudinal designs tracking sleep quality and cognition over time, multimodal sleep assessment combining subjective and objective measures, and intervention studies testing whether improving sleep quality causally improves cognitive outcomes in older adults. Investigation of potential moderators, including genetic factors (e.g., APOE genotype), cardiovascular health, and cognitive reserve, could identify subpopulations at greatest risk. Additionally, examining whether specific sleep parameters (e.g., slow-wave sleep, REM sleep, sleep continuity) differentially predict cognitive outcomes could inform targeted intervention development.
+
+\subsection{Conclusions}
+
+This study demonstrates that sleep quality significantly affects cognitive performance across multiple domains, with particularly pronounced effects on episodic memory. Critically, older adults showed disproportionate memory vulnerability to poor sleep quality, with effect sizes substantially larger than in younger adults. These findings highlight sleep as a potentially modifiable target for preserving cognitive function in aging and underscore the importance of assessing and addressing sleep disturbance in older populations. As the global population ages and cognitive health becomes an increasingly pressing public health priority, understanding and optimizing sleep-cognition relationships represents a valuable avenue for intervention.
+
+%%%% EOF
+
+
+
+%% ----------------------------------------
+%% REFERENCE STYLES
+%% ----------------------------------------
+\pdfbookmark[1]{References}{references}
+% Note: Path without ./ prefix allows bibtex to use BIBINPUTS search path
+\bibliography{01_manuscript/contents/bibliography}
+
+% ======================================================================
+% File: ./01_manuscript/contents/latex_styles/bibliography.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 17:40:26 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/bibliography.tex"
+
+%% ============================================================================
+%% BIBLIOGRAPHY STYLE CONFIGURATION
+%% ============================================================================
+
+%% ----------------------------------------------------------------------------
+%% OPTION 1: NUMBERED CITATIONS (Order of Appearance) - CURRENTLY ACTIVE
+%% ----------------------------------------------------------------------------
+%% Description: Citations numbered [1], [2], [3]... in the order they first
+%%              appear in the manuscript
+%% Sorting: By first citation order (NOT alphabetical)
+%% Example: \cite{Tort2010,Canolty2010} → [1, 2] (if these are first citations)
+%% Commands: \cite{key} → [1]
+%%           \cite{key1,key2} → [1, 2]
+%% Best for: Most scientific journals, clear citation tracking
+%% Compatible with: natbib package
+\bibliographystyle{unsrtnat}
+
+%% ----------------------------------------------------------------------------
+%% OPTION 2: NUMBERED CITATIONS (Alphabetical by Author)
+%% ----------------------------------------------------------------------------
+%% Description: Citations numbered [1], [2], [3]... sorted alphabetically by
+%%              first author's last name
+%% Sorting: Alphabetical by author (Canolty before Tort)
+%% Example: \cite{Tort2010,Canolty2010} → [2, 1] (C before T alphabetically)
+%% Commands: \cite{key} → [1]
+%% Best for: When you want bibliography sorted alphabetically
+%% Compatible with: elsarticle class
+% \bibliographystyle{elsarticle-num}
+
+%% Alternative alphabetical styles:
+% \bibliographystyle{plain}      % Basic alphabetical, no natbib features
+% \bibliographystyle{ieeetr}     % IEEE style, order of appearance
+% \bibliographystyle{siam}       % SIAM style, alphabetical
+
+%% ----------------------------------------------------------------------------
+%% OPTION 3: AUTHOR-YEAR CITATIONS
+%% ----------------------------------------------------------------------------
+%% Description: Citations show author name and year (Smith, 2020) or (Smith 2020)
+%% Format: (Author, Year) or Author (Year) depending on command
+%% Example: \cite{Tort2010} → (Tort et al., 2010)
+%%          \citet{Tort2010} → Tort et al. (2010) [textual]
+%%          \cite{Tort2010} → (Tort et al., 2010) [parenthetical]
+%% Commands:
+%%   - \citet{key}  → Author (Year)  [for text: "As shown by Author (2020)..."]
+%%   - \cite{key}  → (Author, Year) [for parentheses: "...as shown (Author, 2020)"]
+%%   - \cite{key}   → Same as \cite{key}
+%% Best for: Review papers, humanities, some social sciences
+%% Requires: natbib package (already loaded)
+% \bibliographystyle{plainnat}   % Author-year, alphabetical
+% \bibliographystyle{abbrvnat}   % Author-year, abbreviated names
+% \bibliographystyle{apalike}    % APA-like author-year style
+
+%% ----------------------------------------------------------------------------
+%% OPTION 4: JOURNAL-SPECIFIC STYLES
+%% ----------------------------------------------------------------------------
+%% Elsevier journals:
+% \bibliographystyle{elsarticle-num}        % Numbered, alphabetical
+% \bibliographystyle{elsarticle-num-names}  % Numbered, alphabetical, full names
+% \bibliographystyle{elsarticle-harv}       % Author-year (Harvard style)
+
+%% Nature family:
+% \bibliographystyle{naturemag}             % Nature magazine style
+
+%% IEEE:
+% \bibliographystyle{IEEEtran}              % IEEE Transactions style
+
+%% APA:
+% \bibliographystyle{apalike}               % APA-like style
+
+%% ----------------------------------------------------------------------------
+%% OPTION 5: ADDITIONAL CITATION STYLES
+%% ----------------------------------------------------------------------------
+%% Note: Many of these styles require biblatex instead of natbib.
+%% To use biblatex, you need to modify the preamble and use biber instead of bibtex.
+%% Basic conversion: Replace natbib package with biblatex, and use \printbibliography
+%% instead of \bibliographystyle + \bibliography commands.
+
+%% ----------------------------------------
+%% CHEMISTRY
+%% ----------------------------------------
+%% American Chemical Society (ACS):
+%% Installation: Download achemso.bst or use biblatex with style=chem-acs
+%% Format: Numbered, order of appearance, (1) Author, A. B. Title. Journal Year, Volume, Pages.
+%% BibTeX method:
+% \bibliographystyle{achemso}              % ACS style (requires achemso package)
+%% Biblatex method (recommended):
+% \usepackage[style=chem-acs]{biblatex}
+
+%% ----------------------------------------
+%% MEDICAL & HEALTH SCIENCES
+%% ----------------------------------------
+%% American Medical Association (AMA) 11th edition:
+%% Format: Numbered, order of appearance, superscript numbers
+%% Installation: Requires biblatex with biblatex-ama style
+%% Method:
+% \usepackage[style=ama]{biblatex}         % AMA 11th ed (requires biblatex-ama package)
+
+%% Vancouver style (ICMJE):
+%% Format: Numbered [1], order of appearance, commonly used in medical journals
+%% Note: unsrtnat (currently active) is very similar to Vancouver
+% \bibliographystyle{vancouver}            % Vancouver/ICMJE style (if .bst available)
+% \bibliographystyle{unsrtnat}             % Similar to Vancouver (currently active)
+
+%% ----------------------------------------
+%% SOCIAL SCIENCES
+%% ----------------------------------------
+%% American Psychological Association (APA) 7th edition:
+%% Format: Author-year, (Author, Year), alphabetical by author
+%% BibTeX method (APA-like, not full APA 7th):
+% \bibliographystyle{apalike}              % APA-like style (simplified)
+% \bibliographystyle{apacite}              % APA 6th/7th (requires apacite package)
+%% Biblatex method (recommended for full APA 7th compliance):
+% \usepackage[style=apa]{biblatex}         % Full APA 7th edition (requires biblatex-apa)
+
+%% American Sociological Association (ASA) 6th/7th edition:
+%% Format: Author-year, (Author Year), alphabetical, similar to Chicago author-date
+%% Method:
+% \bibliographystyle{asaetr}               % ASA-like style (if .bst available)
+%% Biblatex method:
+% \usepackage[style=authoryear]{biblatex} % Generic author-year (customizable to ASA)
+
+%% American Political Science Association (APSA):
+%% Format: Author-year, similar to Chicago author-date
+%% Method:
+% \usepackage[style=authoryear-comp]{biblatex}  % Compressed author-year for APSA
+
+%% ----------------------------------------
+%% HUMANITIES
+%% ----------------------------------------
+%% Chicago Manual of Style 18th edition (author-date):
+%% Format: Author-year, (Author Year), commonly used in social sciences and humanities
+% \bibliographystyle{chicago}              % Chicago author-date (if .bst available)
+%% Biblatex method (recommended):
+% \usepackage[style=chicago-authordate]{biblatex}  % Chicago 18th ed author-date
+
+%% Chicago Manual of Style 18th edition (notes and bibliography):
+%% Format: Footnote/endnote citations with full bibliography
+%% Method:
+% \usepackage[style=chicago-notes]{biblatex}  % Chicago 18th ed notes style
+
+%% Chicago Manual of Style 18th edition (shortened notes and bibliography):
+%% Format: Shortened footnote citations after first full citation
+%% Method:
+% \usepackage[style=chicago-notes]{biblatex}  % Use with ibidtracker option
+
+%% Modern Language Association (MLA) 9th edition:
+%% Format: Author-page, (Author Page), works cited list
+%% Method:
+% \usepackage[style=mla]{biblatex}         % MLA 9th edition (requires biblatex-mla)
+
+%% Modern Humanities Research Association (MHRA) 4th edition:
+%% Format: Footnote citations with bibliography
+%% Method:
+% \usepackage[style=mhra]{biblatex}        % MHRA 4th edition (requires biblatex-mhra)
+
+%% ----------------------------------------
+%% HARVARD STYLES
+%% ----------------------------------------
+%% Cite Them Right 12th edition - Harvard:
+%% Format: Author-year, (Author, Year), widely used in UK universities
+% \bibliographystyle{agsm}                 % Harvard style (Australian)
+% \bibliographystyle{dcu}                  % Harvard style (Dublin City University)
+%% Biblatex method:
+% \usepackage[style=authoryear]{biblatex} % Generic Harvard-style (author-year)
+
+%% Elsevier - Harvard (with titles):
+%% Format: Author-year with article titles included
+% \bibliographystyle{elsarticle-harv}      % Elsevier Harvard style (already listed above)
+
+%% ----------------------------------------
+%% ENGINEERING & COMPUTER SCIENCE
+%% ----------------------------------------
+%% IEEE (Institute of Electrical and Electronics Engineers):
+%% Format: Numbered [1], order of appearance, widely used in engineering
+% \bibliographystyle{IEEEtran}             % IEEE Transactions style (already listed above)
+
+%% ----------------------------------------
+%% NATURAL SCIENCES
+%% ----------------------------------------
+%% Nature:
+%% Format: Numbered, superscript, order of appearance
+% \bibliographystyle{naturemag}            % Nature magazine style (already listed above)
+% \bibliographystyle{naturemag-doi}        % Nature with DOIs
+
+%% ----------------------------------------------------------------------------
+%% BIBLATEX SETUP INSTRUCTIONS
+%% ----------------------------------------------------------------------------
+%% To switch from natbib to biblatex:
+%%
+%% 1. In packages.tex, replace:
+%%    \usepackage[numbers]{natbib}
+%%    with:
+%%    \usepackage[style=STYLENAME,backend=biber]{biblatex}
+%%    \addbibresource{path/to/bibliography.bib}
+%%
+%% 2. In this file (bibliography.tex), replace:
+%%    \bibliographystyle{...}
+%%    with:
+%%    % No \bibliographystyle needed with biblatex
+%%
+%% 3. In your main .tex file, replace:
+%%    \bibliography{path/to/bibliography}
+%%    with:
+%%    \printbibliography
+%%
+%% 4. Change compilation command:
+%%    pdflatex → biber → pdflatex → pdflatex
+%%    (instead of pdflatex → bibtex → pdflatex → pdflatex)
+%%
+%% Example biblatex styles:
+%%   style=numeric-comp     → Compressed numeric [1-3,5]
+%%   style=authoryear       → (Author, Year)
+%%   style=authoryear-comp  → (Author1, 2020; Author2, 2021)
+%%   style=apa              → APA 7th edition
+%%   style=chicago-authordate → Chicago author-date
+%%   style=ieee             → IEEE style
+%%   style=nature           → Nature style
+%%   style=mla              → MLA 9th edition
+
+%% ----------------------------------------------------------------------------
+%% CITATION COMMAND REFERENCE (with natbib)
+%% ----------------------------------------------------------------------------
+%% Basic commands:
+%%   \cite{key}              → [1] or (Author, Year) depending on style
+%%   \cite{key1,key2}        → [1, 2] or (Author1, Year1; Author2, Year2)
+%%
+%% Advanced natbib commands (only work with natbib-compatible styles):
+%%   \citet{key}             → Author (Year)  [textual citation]
+%%   \cite{key}             → (Author, Year) [parenthetical citation]
+%%   \citet*{key}            → Full author list (Year)
+%%   \cite*{key}            → (Full author list, Year)
+%%   \citealt{key}           → Author Year [no parentheses]
+%%   \citealp{key}           → Author, Year [no parentheses]
+%%   \citeauthor{key}        → Author [name only]
+%%   \citeyear{key}          → Year [year only]
+%%   \citeyearpar{key}       → (Year) [year in parentheses]
+%%
+%% Pre/post notes:
+%%   \cite[see][p.~10]{key} → (see Author, Year, p. 10)
+%%   \cite[p.~10]{key}      → (Author, Year, p. 10)
+%%
+%% Multiple citations:
+%%   \cite{key1,key2,key3}  → (Author1, Year1; Author2, Year2; Author3, Year3)
+%%
+%% Suppressing parts:
+%%   \cite[e.g.,][]{key}    → (e.g., Author, Year)
+%%   \cite[][see p.~10]{key}→ (Author, Year, see p. 10)
+%%
+%% ----------------------------------------------------------------------------
+%% TROUBLESHOOTING
+%% ----------------------------------------------------------------------------
+%% Problem: Citations appear as [?] or undefined
+%% Solution: Run compilation 3-4 times to resolve all references
+%%
+%% Problem: Citation numbers out of order [3, 1] instead of [1, 3]
+%% Solution: Use unsrtnat (order of appearance) instead of elsarticle-num
+%%
+%% Problem: "Undefined control sequence \citet"
+%% Solution: \citet only works with natbib-compatible styles (unsrtnat, plainnat)
+%%           Use \cite{} with non-natbib styles
+%%
+%% Problem: Bibliography not appearing
+%% Solution: Ensure \bibliography{path/to/bibfile} command exists in main file
+%%           Run: pdflatex → bibtex → pdflatex → pdflatex
+
+%%%% EOF
+
+
+%% ----------------------------------------
+%% DATA AVAILABILITY
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/data_availability.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-11-12 14:31:55 (ywatanabe)"
+%% File: "/home/ywatanabe/proj/scitex-writer/01_manuscript/contents/data_availability.tex"
+\pdfbookmark[1]{Data Availability Statement}{data_availability}
+
+\section*{Data Availability Statement}
+
+The SciTeX Writer is available at \url{https://github.com/ywatanabe1989/scitex-code/tree/main/src/scitex/writer}.
+
+For questions regarding data access or analysis procedures, please contact the corresponding author.
+
+\label{data and code availability}
+
+%%%% EOF
+
+
+%% ----------------------------------------
+%% ADDITIONAL INFORMATION
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./01_manuscript/contents/additional_info.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2026-01-19 02:31:14 (ywatanabe)"
+%% File: "/home/ywatanabe/proj/scitex-writer/01_manuscript/contents/additional_info.tex"
+
+\pdfbookmark[1]{Additional Information}{additional_information}
+
+\pdfbookmark[2]{Ethics Declarations}{ethics_declarations}                    
+\section*{Ethics Declarations}
+All study participants provided their written informed consent ...
+\label{ethics declarations}
+
+\pdfbookmark[2]{Contributors}{author_contributions}                    
+\section*{Author Contributions}
+Y.W., T.Y., and D.G. conceptualized the study ...
+\label{author contributions}
+
+\pdfbookmark[2]{Acknowledgments}{acknowledgments}                    
+\section*{Acknowledgments}
+This research was funded by ...
+\label{acknowledgments}
+
+\pdfbookmark[2]{Declaration of Interests}{declaration_of_interest}           \section*{Declaration of Interests}
+The authors declare that they have no competing interests.
+\label{declaration of interests}
+
+\pdfbookmark[2]{Declaration of Generative AI in Scientific Writing}{declaration_of_generative_ai}
+\section*{Declaration of Generative AI in Scientific Writing}
+The authors employed large language models such as Claude (Anthropic Inc.) for code development and complementing manuscript's English language quality. After incorporating suggested improvements, the authors meticulously revised the content. Ultimate responsibility for the final content of this publication rests entirely with the authors.
+\label{declaration of generative ai in scientific writing}
+
+%%%% EOF
+
+
+%% ----------------------------------------
+%% TABLES
+%% ----------------------------------------
+\clearpage
+\section*{Tables}
+\label{tables}
+\pdfbookmark[1]{Tables}{tables}
+\vspace{1cm}
+
+% ======================================================================
+% File: ./01_manuscript/contents/tables/compiled/FINAL.tex
+% ======================================================================
+% Auto-generated file containing all table inputs
+% Generated by gather_table_tex_files()
+
+
+% ======================================================================
+% File: ./01_manuscript/contents/tables/compiled/00_Tables_Header.tex
+% ======================================================================
+% Template table when no actual tables are present
+\begin{table}[htbp]
+    \centering
+      \caption{\textbf{Placeholder table demonstrating the table format for this manuscript template}\\
+    \smallskip
+    To add tables to your manuscript, place CSV files in \texttt{caption\_and\_media/} with format \texttt{XX\_description.csv}, create matching caption files \texttt{XX\_description.tex}, and reference in text using \texttt{Table\textasciitilde\textbackslash ref\{tab:XX\_description\}}. Example can be seen at \texttt{01\_seizure\_count.csv} with \texttt{01\_seizure\_count.tex}
+    }
+    \label{tab:0_Tables_Header}
+    \begin{tabular}{p{0.3\textwidth}p{0.6\textwidth}}
+        \toprule
+        \textbf{Step} & \textbf{Instructions} \\
+        \midrule
+        1. Add CSV & Place file like \texttt{01\_data.csv} in \texttt{caption\_and\_media/} \\
+        2. Add Caption & Create \texttt{01\_data.tex} with table caption \\
+        3. Compile & Run \texttt{./compile -m} to process tables \\
+        4. Reference & Use \texttt{\textbackslash ref\{tab:01\_data\}} in manuscript \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+
+
+
+
+%% ----------------------------------------
+%% FIGURES
+%% ----------------------------------------
+\clearpage
+\section*{Figures}
+\label{figures}
+\pdfbookmark[1]{Figures}{figures}
+\vspace{1cm}
+
+% ======================================================================
+% File: ./01_manuscript/contents/figures/compiled/FINAL.tex
+% ======================================================================
+% Generated by compile_figure_tex_files()
+% This file includes all figure files in order
+
+% Figure 01
+\begin{figure*}[h!]
+    \pdfbookmark[2]{Figure 01}{.01}
+    \centering
+    \includegraphics[width=0.9\textwidth]{./01_manuscript/contents/figures/caption_and_media/jpg_for_compilation/01_example_figure.jpg}
+    \caption{Cognitive performance across age groups stratified by sleep quality. Bar plots showing mean performance (error bars: SEM) for (A) reaction time (ms), (B) episodic memory score, and (C) executive function score. Green = Good sleep quality; Orange = Moderate sleep quality; Red = Poor sleep quality. All cognitive measures showed significant main effects of both age group and sleep quality (all $p < .001$).}
+\label{fig:cognitive_performance}
+    \label{fig:01_example_figure}
+\end{figure*}
+
+% Figure 02
+\begin{figure*}[htbp]
+    \pdfbookmark[2]{Figure 02}{.02}
+    \centering
+    \includegraphics[width=0.9\textwidth]{./01_manuscript/contents/figures/caption_and_media/jpg_for_compilation/02_another_example.jpg}
+    \caption{Age $\times$ Sleep Quality interaction plots for cognitive measures. Line plots showing mean performance across age groups for each sleep quality level: (A) reaction time, (B) memory score, (C) executive function. A significant interaction emerged for memory ($p < .001$), indicating older adults show disproportionate memory impairment with poor sleep.}
+\label{fig:interaction}
+    \label{fig:02_another_example}
+\end{figure*}
+
+% Figure 03
+\begin{figure*}[htbp]
+    \pdfbookmark[2]{Figure 03}{.03}
+    \centering
+    \includegraphics[width=0.9\textwidth]{./01_manuscript/contents/figures/caption_and_media/jpg_for_compilation/03_correlation_heatmap.jpg}
+    \caption{Correlation matrix showing bivariate relationships among study variables. Colors indicate Pearson correlation coefficients (blue = negative, red = positive). PSQI = Pittsburgh Sleep Quality Index; RT = reaction time. Higher PSQI scores indicate poorer sleep quality. All cognitive measures showed significant correlations with both age and sleep quality indicators.}
+\label{fig:heatmap}
+    \label{fig:03_correlation_heatmap}
+\end{figure*}
+
+% Figure 04
+\begin{figure*}[htbp]
+    \pdfbookmark[2]{Figure 04}{.04}
+    \centering
+    \includegraphics[width=0.9\textwidth]{./01_manuscript/contents/figures/caption_and_media/jpg_for_compilation/04_scatter_plots.jpg}
+    \caption{Relationship between PSQI scores and cognitive performance stratified by age group. Scatter plots showing (A) reaction time, (B) memory score, and (C) executive function as a function of PSQI score. Blue = Young adults; Purple = Middle-aged adults; Red = Older adults. Dashed lines indicate overall linear regression. Higher PSQI scores (indicating worse sleep quality) were associated with worse cognitive performance across all measures.}
+\label{fig:scatter}
+    \label{fig:04_scatter_plots}
+\end{figure*}
+
+
+
+
+%% ----------------------------------------
+%% END of DOCUMENT
+%% ----------------------------------------
+\end{document}
+
+%%%% EOF

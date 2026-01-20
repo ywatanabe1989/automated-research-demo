@@ -638,9 +638,11 @@ mgmt
 .claude
 
 ### SciTeX-specific patterns (v0.1.0-alpha) ###
-# Writer projects (cloned on-demand via: make setup-writer)
-scitex/writer/*
-!scitex/writer/.gitkeep
+# Writer projects - tracked for this demo
+!scitex/writer/
+
+### Project-specific exceptions ###
+!docs/*.png
 
 # SciTeX cache files (all regenerable)
 scitex/cache/
