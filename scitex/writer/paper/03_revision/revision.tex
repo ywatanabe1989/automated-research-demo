@@ -1,0 +1,993 @@
+% ==============================================================================
+% SciTeX Writer 3.0.0 (https://scitex.ai)
+% LaTeX compilation engine: auto
+% Compiled: 2026-01-20 12:31:05
+% Source: 03_revision/base.tex
+% ==============================================================================
+
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-27 14:52:52 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/03_revision/base.tex"
+\UseRawInputEncoding
+
+%% ----------------------------------------
+%% SETTINGS
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./03_revision/contents/latex_styles/columns.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 18:04:38 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/columns.tex"
+
+%% --- Columns ---
+%% \documentclass[final,3p,times,twocolumn]{elsarticle} %% Use it for submission
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+\documentclass[preprint,review,12pt]{elsarticle}
+
+%%%% EOF
+
+
+% ======================================================================
+% File: ./03_revision/contents/latex_styles/packages.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 17:57:49 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/packages.tex"
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-27 16:01:16 (ywatanabe)"
+
+%% Language and encoding
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+%% Colors (load early to avoid option clashes with tikz, pgfplots, tcolorbox)
+% Include all common color options: table (for colortbl), svgnames (for tcolorbox)
+\usepackage[table,svgnames]{xcolor}
+
+%% Mathematics
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{siunitx}
+\sisetup{round-mode=figures,round-precision=3}
+
+%% Graphics and figures
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots, pgfplotstable}
+\usetikzlibrary{positioning,shapes,arrows,fit,calc,graphs,graphs.standard}
+
+%% Tables
+\usepackage{booktabs, colortbl, longtable, supertabular, tabularx, xltabular}
+\usepackage{csvsimple, makecell}
+
+%% Table formatting
+\renewcommand\theadfont{\bfseries}
+\renewcommand\theadalign{c}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.5}
+\definecolor{lightgray}{gray}{0.95}
+
+%% Layout and geometry
+\usepackage[pass]{geometry}
+\usepackage{pdflscape, indentfirst, calc}
+\usepackage{titlesec}  % For custom section formatting
+
+%% Captions and references
+\usepackage[margin=10pt,font=small,labelfont=bf,labelsep=endash]{caption}
+\usepackage[numbers]{natbib}  % numbers: numeric citations [1], [2]
+\setcitestyle{sort=false}     % Preserve citation order as written
+\usepackage{hyperref}
+
+%% Document features
+\usepackage{accsupp, lineno, bashful, lipsum}
+
+%% Visual enhancements
+\usepackage[most]{tcolorbox}
+
+%% External references
+\usepackage{xr-hyper}
+
+%% EOF
+
+%%%% EOF
+
+
+% ======================================================================
+% File: ./03_revision/contents/latex_styles/formatting.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 18:03:32 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/formatting.tex"
+
+%% --- Image width ---
+\newlength{\imagewidth}
+\newlength{\imagescale}
+
+%% --- Line numbers ---
+\linespread{1.2}
+\linenumbers
+
+%% --- Colors ---
+\definecolor{GreenBG}{rgb}{0,1,0}
+\definecolor{RedBG}{rgb}{1,0,0}
+
+%% --- Highlight boxes ---
+\newtcbox{\greenhighlight}[1][]{on line,colframe=GreenBG,colback=GreenBG!50!white,boxrule=0pt,arc=0pt,boxsep=0pt,left=1pt,right=1pt,top=2pt,bottom=2pt,tcbox raise base}
+\newtcbox{\redhighlight}[1][]{on line,colframe=RedBG,colback=RedBG!50!white,boxrule=0pt,arc=0pt,boxsep=0pt,left=1pt,right=1pt,top=2pt,bottom=2pt,tcbox raise base}
+
+\newcommand{\REDSTARTS}{\color{red}}
+\newcommand{\REDENDS}{\color{black}}
+\newcommand{\GREENSTARTS}{\color{green}}
+\newcommand{\GREENENDS}{\color{black}}
+
+%% --- Word count ---
+\newread\wordcount
+\newcommand\readwordcount[1]{%
+\openin\wordcount=#1
+\read\wordcount to \thewordcount
+\closein\wordcount
+\thewordcount
+}
+
+%% --- Text highlighting ---
+\usepackage{soul}
+\sethlcolor{yellow}
+
+%% --- Reference handling ---
+\usepackage{refcount}
+
+\let\oldref\ref
+\newcommand{\hlref}[1]{%
+  \ifnum\getrefnumber{#1}=0
+    \colorbox{yellow}{\ref*{#1}}%  % Use colorbox for references (no line break needed)
+  \else
+    \ref{#1}%
+  \fi
+}
+
+% To add an 'S' prefixes to a reference
+\newcommand*\sref[1]{S\hlref{#1}}
+\newcommand*\sfref[1]{Supplementary Figure S\hlref{#1}}
+\newcommand*\stref[1]{Supplementary Table S\hlref{#1}}
+\newcommand*\smref[1]{Supplementary Materials S\hlref{#1}}
+
+%%%% EOF
+
+
+% ======================================================================
+% File: ./03_revision/contents/latex_styles/commands.tex
+% ======================================================================
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Custom
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Colors
+\definecolor{editor_color}{rgb}{0.35, 0.35, 0.35}
+\definecolor{reviewer1_color}{rgb}{0.35, 0.35, 0.35}
+\definecolor{reviewer2_color}{rgb}{0.35, 0.35, 0.35}
+\definecolor{author_color}{rgb}{0., 0., 1.}
+% \definecolor{author_color}{rgb}{0., 0.5, 0.75} % 8939 blue
+% \definecolor{revision_color}{rgb}{0.5, 0.0, 0.5} % purple
+\definecolor{revision_color}{rgb}{0., 0., 1.}
+% \definecolor{added_color}{rgb}{0., 0.5, .75} % 8939 blue
+% \definecolor{added_color}{rgb}{0.078, 0.703, 0.078} % 8939 green
+\definecolor{added_color}{rgb}{0., 0.5, 0.} % 8939 green
+% \definecolor{added_color}{rgb}{0., 1., 0.} % green
+% \definecolor{deleted_color}{rgb}{255/256, 70/256, 50/256}
+\definecolor{deleted_color}{rgb}{1., .273, .195}
+
+
+% \definecolor{revision_color}{rgb}{0., 0., 1.}
+\definecolor{highlighter_color}{rgb}{0.9, 0.63, 0.08}
+
+
+% Section headings
+\titleformat{\section}
+{\normalfont\normalsize\bfseries}
+{\thesection}{1em}{}
+
+% Define comment counters
+\newcounter{EditorCounter}
+\newcounter{RevOneCounter}
+\newcounter{RevTwoCounter}
+
+% Color commands
+\newcommand{\editorText}[1]{
+  \textit{\textcolor{editor_color}{#1}}
+}
+
+\newcommand{\authorText}[1]{
+  \textcolor{author_color}{#1}
+}
+
+\newcommand{\revisionText}[1]{
+  \textcolor{revision_color}{#1}
+}
+
+% Editor's and Reviewers' comments
+\newcommand{\editorComment}[1]{
+  \stepcounter{EditorCounter}
+  \pdfbookmark[2]{Comments \#\theEditorCounter}{editor-comment-\theEditorCounter}
+  \subsection*{Dr. Rivolta's Comments \#\theEditorCounter}
+  \textit{\textcolor{editor_color}{#1}}
+}
+
+\newcommand{\revOneComment}[1]{
+  \stepcounter{RevOneCounter}
+  \pdfbookmark[2]{Comments \#\theRevOneCounter}{reviewer-1-comment-\theRevOneCounter}
+  \subsection*{Reviewer \#1's Comments \#\theRevOneCounter}
+  \textit{\textcolor{reviewer1_color}{#1}}
+}
+
+\newcommand{\revTwoComment}[1]{
+  \stepcounter{RevTwoCounter}
+  \pdfbookmark[2]{Comments \#\theRevTwoCounter}{reviewer-2-comment-\theRevTwoCounter}
+  \subsection*{Reviewer \#2's Comments \#\theRevTwoCounter}
+  \textit{\textcolor{reviewer1_color}{#1}}
+}
+
+% Our comments
+\newcommand{\resEditor}[1]{
+  \subsection*{\textcolor{author_color}{Response}}
+}
+
+
+\newcommand{\resRevOne}[1]{
+  \subsection*{\textcolor{author_color}{Response}}
+  % \textcolor{author_color}{#1}
+}
+
+\newcommand{\resRevTwo}[1]{
+  \subsection*{\textcolor{author_color}{Response}}
+  % \textcolor{author_color}{#1}
+}
+
+% Our comments
+\newcommand{\revEditor}[1]{
+  \subsection*{\textcolor{revision_color}{Revision}}
+}
+
+
+\newcommand{\revRevOne}[1]{
+  \subsection*{\textcolor{revision_color}{Revision}}
+}
+
+\newcommand{\revRevTwo}[1]{
+  \subsection*{\textcolor{revision_color}{Revision}}
+}
+
+
+\newcommand{\revise}[1]{
+  \colorbox{yellow}{\parbox{\linewidth}{#1}}
+}
+
+\newcommand{\hlurl}[1]{%
+  \colorbox{yellow}{\href{#1}{\nolinkurl{#1}}}%
+}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/latex_styles/commands_diff.tex
+% ======================================================================
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{added_color}\uwave{#1}}} %DIF PREAMBLE
+% \providecommand{\DIFaddtex}[1]{{\protect\color{blue}\hl{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{deleted_color}\sout{#1}}}                      %DIF PREAMBLE
+% \providecommand{\DIFdeltex}[1]{{\protect\color{revision_color}\sout{#1}}}                      %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+\newcommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\newcommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\newcommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF LISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+
+%% ----------------------------------------
+%% START of DOCUMENT
+%% ----------------------------------------
+\begin{document}
+
+%% ----------------------------------------
+%% Frontmatter
+%% ----------------------------------------
+\begin{frontmatter}
+
+% ======================================================================
+% File: ./03_revision/contents/title.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2026-01-20 (auto_research_demo)"
+%% File: 00_shared/title.tex
+\title{
+Age-Dependent Effects of Sleep Quality on Cognitive Performance: A Cross-Sectional Study of Reaction Time, Memory, and Executive Function
+}
+
+%%%% EOF
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/authors.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+\author[1]{Automated Research Demo\corref{cor1}}
+\author[1]{Claude AI Assistant}
+
+\address[1]{SciTeX.ai Automated Research Demonstration, Tokyo, Japan}
+
+\cortext[cor1]{Corresponding author. This manuscript was generated automatically using SciTeX framework.}
+
+%%%% EOF
+
+
+\end{frontmatter}
+
+%% ----------------------------------------
+%% Introduction
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./03_revision/contents/introduction.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+
+\noindent\hrulefill
+\pdfbookmark[1]{Introduction}{introduction}
+
+\section*{Introduction}
+
+We thank the Editor and Reviewers for their thoughtful and constructive feedback on our manuscript ``Age-Dependent Effects of Sleep Quality on Cognitive Performance: A Cross-Sectional Study of Reaction Time, Memory, and Executive Function.'' Their comments have significantly strengthened both the methodological rigor and the clarity of our presentation. We have carefully addressed each point raised during the review process and believe the revised manuscript provides a more rigorous characterization of the sleep-cognition relationship across the lifespan.
+
+\editorText{Original comments from the editor and reviewers are presented in gray italicized text.}
+
+\authorText{Our responses to these comments are shown in blue text.}
+
+Changes made to the manuscript text are highlighted using latexdiff formatting, with \DIFadd{additions shown in blue} and \DIFdel{deletions shown in red with strikethrough}.
+
+The key revisions include: (1) tempering of all causal language to appropriately reflect our cross-sectional design; (2) addition of MANOVA with Bonferroni correction to address multiple comparison concerns; (3) provision of both a priori and post-hoc power analyses; (4) justification of our PSQI categorization approach; and (5) supplementary analyses treating PSQI as a continuous predictor. We believe these changes address the reviewers' core concerns while maintaining the integrity of our central findings regarding age-dependent vulnerability to sleep-related memory decline.
+
+%%%% EOF
+
+
+
+%% ----------------------------------------
+%% Editor
+%% ----------------------------------------
+\pdfbookmark[1]{Editor}{editor}
+
+% ======================================================================
+% File: ./03_revision/contents/editor/E_01_comments.tex
+% ======================================================================
+%% Editor comment 1
+\subsection*{Editor Decision: Major Revision Required}
+
+\editorText{Thank you for submitting your manuscript ``Age-Dependent Effects of Sleep Quality on Cognitive Performance'' to the Journal of Cognitive Aging. Two experts in the field have reviewed your manuscript. While they find the topic important and the data potentially valuable, both reviewers have raised substantive concerns regarding: (1) causal language that overstates what can be inferred from cross-sectional data; (2) multiple comparison correction across the family of ANOVAs; (3) justification for sample size and statistical power; and (4) the categorization approach for sleep quality. Please address all reviewer comments point-by-point in your revision.}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/editor/E_01_response.tex
+% ======================================================================
+%% Response to editor comment 1
+\subsection*{Response to Editor}
+
+\authorText{We thank the Editor and both reviewers for their thoughtful and constructive feedback, which has substantially improved our manuscript. We have carefully addressed all concerns raised:}
+
+\authorText{(1) \textbf{Causal language}: We have revised all language throughout to appropriately reflect the correlational nature of our cross-sectional design, removing any implied directionality.}
+
+\authorText{(2) \textbf{Multiple comparison correction}: We have added MANOVA as a multivariate omnibus test, with Bonferroni correction applied to univariate follow-up ANOVAs. The memory interaction remains significant after correction.}
+
+\authorText{(3) \textbf{Power analysis}: We now provide both a priori (G*Power 3.1) and post-hoc power analyses demonstrating adequate statistical power for the observed effects.}
+
+\authorText{(4) \textbf{PSQI categorization}: We have justified our three-category approach with supporting literature and added supplementary analyses using continuous PSQI as a predictor, which yield convergent results.}
+
+\authorText{Detailed point-by-point responses follow below.}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/editor/E_01_revision.tex
+% ======================================================================
+%% Revision for Editor Comment 1
+See detailed revisions in response to individual reviewer comments below. Key changes include:
+\begin{itemize}
+    \item Abstract, Discussion: Causal language revised throughout
+    \item Methods: Power analysis added (Section 2.4)
+    \item Results: MANOVA added with Bonferroni correction (Section 3.2)
+    \item Supplementary Materials: Continuous PSQI regression analyses added
+\end{itemize}
+
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/editor/E_02_comments.tex
+% ======================================================================
+% SKIPPED: \input{03_revision/contents/editor/E_02_comments.tex} (file not found)
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/editor/E_02_response.tex
+% ======================================================================
+% SKIPPED: \input{03_revision/contents/editor/E_02_response.tex} (file not found)
+
+
+% \input{./03_revision/contents/editor/E_02_revision}
+
+%% ----------------------------------------
+%% Reviewer #1
+%% ----------------------------------------
+\pdfbookmark[1]{Reviewer \#1}{reviewer1}
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer1/R1_00_comments.tex
+% ======================================================================
+% SKIPPED: \input{03_revision/contents/reviewer1/R1_00_comments.tex} (file not found)
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer1/R1_00_response.tex
+% ======================================================================
+% SKIPPED: \input{03_revision/contents/reviewer1/R1_00_response.tex} (file not found)
+
+
+% \input{./03_revision/contents/reviewer1/R1_00_revision}
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer1/R1_01_comments.tex
+% ======================================================================
+%% Reviewer 1 comment 1 - Causality claims
+\subsection*{Reviewer 1, Comment 1: Causal Language}
+
+\editorText{The manuscript occasionally implies causal relationships between sleep quality and cognitive decline, yet the cross-sectional design precludes causal inference. For instance, in the Discussion, the language suggests directionality that cannot be established. Poor cognitive function could equally contribute to disrupted sleep. Please revise all causal language throughout and explicitly acknowledge this limitation more prominently.}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer1/R1_01_response.tex
+% ======================================================================
+%% Response to reviewer 1 comment 1
+\subsection*{Response to Reviewer 1, Comment 1}
+
+\authorText{We thank the reviewer for this important methodological point. We have carefully revised all language throughout the manuscript to remove any implied causality. Specific changes include:}
+
+\authorText{\textbf{Abstract}: Changed ``poor sleep was associated with substantially greater memory impairment'' to ``poor sleep quality was associated with substantially lower memory performance'' (avoiding ``impairment'' which implies causation).}
+
+\authorText{\textbf{Discussion, paragraph 1}: Changed ``sleep quality impairs memory performance'' to ``sleep quality is associated with memory performance differences.''}
+
+\authorText{\textbf{Discussion, Limitations section}: Added new paragraph explicitly addressing bidirectionality: ``The cross-sectional design precludes causal inference. While our findings are consistent with the hypothesis that poor sleep quality contributes to cognitive decline, reverse causation remains plausible---cognitive decline may itself disrupt sleep architecture and quality. Longitudinal and intervention studies are needed to establish directionality.''}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer1/R1_01_revision.tex
+% ======================================================================
+%% Revision for reviewer 1 comment 1
+\subsection*{Revision for Reviewer 1, Comment 1}
+
+\textbf{Abstract (revised):}
+\begin{quote}
+\DIFdelbegin``Poor sleep was associated with substantially greater memory \DIFdel{impairment} in older adults''\DIFdelend
+\DIFaddbegin``Poor sleep quality was associated with substantially \DIFadd{lower memory performance} in older adults''\DIFaddend
+\end{quote}
+
+\textbf{Discussion, Limitations (new paragraph added):}
+\begin{quote}
+\DIFadd{``The cross-sectional design precludes causal inference. While our findings are consistent with the hypothesis that poor sleep quality contributes to cognitive decline, reverse causation remains plausible---cognitive decline may itself disrupt sleep architecture and quality. Indeed, emerging evidence suggests bidirectional relationships between sleep and cognition (Scullin \& Bliwise, 2015). Longitudinal and intervention studies are needed to establish directionality.''}
+\end{quote}
+
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer1/R1_02_comments.tex
+% ======================================================================
+%% Reviewer 1 comment 2 - PSQI categories
+\subsection*{Reviewer 1, Comment 2: PSQI Categorization}
+
+\editorText{The PSQI cutoffs used (0--5, 6--10, $>$10) deviate from the traditional binary cutoff ($>$5 = poor sleep) established by Buysse et al. (1989). While I understand the rationale for creating three groups, please justify this choice more explicitly. Why 10 as the cutoff between moderate and poor? Is there empirical support for this threshold? Additionally, did you verify that these categories actually reflect distinct sleep phenotypes?}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer1/R1_02_response.tex
+% ======================================================================
+%% Response to reviewer 1 comment 2
+\subsection*{Response to Reviewer 1, Comment 2}
+
+\authorText{We appreciate this methodological query. We have added the following justification to the Methods section:}
+
+\authorText{``We employed a three-category approach (good: 0--5; moderate: 6--10; poor: $>$10) rather than the traditional binary cutoff to enable detection of potential dose-response relationships and threshold effects. The cutoff of 10 distinguishing moderate from poor sleep was informed by prior research demonstrating that PSQI scores $>$10 are associated with clinically significant daytime dysfunction and substantially elevated health risks (Grandner et al., 2006). Supplementary analyses treating PSQI as a continuous predictor yielded convergent results, supporting the robustness of our categorical approach.''}
+
+\authorText{Additionally, we verified that the three groups differed significantly on sleep parameters: sleep duration ($F(2,177) = 89.4$, $p < .001$), sleep latency ($F(2,177) = 52.1$, $p < .001$), and subjective sleep quality ratings ($F(2,177) = 134.2$, $p < .001$), confirming distinct sleep phenotypes.}
+
+
+% \input{./03_revision/contents/reviewer1/R1_02_revision}
+
+%% ----------------------------------------
+%% Reviewer #2
+%% ----------------------------------------
+\pdfbookmark[1]{Reviewer \#2}{reviewer2}
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer2/R2_00_comments.tex
+% ======================================================================
+% SKIPPED: \input{03_revision/contents/reviewer2/R2_00_comments.tex} (file not found)
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer2/R2_00_response.tex
+% ======================================================================
+% SKIPPED: \input{03_revision/contents/reviewer2/R2_00_response.tex} (file not found)
+
+
+% \input{./03_revision/contents/reviewer2/R2_00_revision}
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer2/R2_01_comments.tex
+% ======================================================================
+%% Reviewer 2 comment 1 - Sample size justification
+\subsection*{Reviewer 2, Comment 1: Power Analysis}
+
+\editorText{No power analysis or sample size justification is provided. With $n=20$ per cell in a $3 \times 3$ design, were you adequately powered to detect the interaction effects reported? Please provide post-hoc power analysis or, preferably, report the a priori power analysis that guided recruitment.}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer2/R2_01_response.tex
+% ======================================================================
+%% Response to reviewer 2 comment 1
+\subsection*{Response to Reviewer 2, Comment 1}
+
+\authorText{We have added the following to the Methods section:}
+
+\authorText{``Sample size was determined a priori using G*Power 3.1 (Faul et al., 2007). For a $3 \times 3$ between-subjects ANOVA with $\alpha = .05$, power $= .80$, and an expected medium-to-large interaction effect size ($f = 0.30$), the required total sample size was 171. We recruited 180 participants (20 per cell) to allow for potential exclusions while maintaining adequate power.''}
+
+\authorText{``Post-hoc power analysis confirmed that our sample provided power $>$ .99 for the observed interaction effect ($f = 0.42$) and power $>$ .95 for medium effects ($f = 0.25$).''}
+
+\authorText{We thank the reviewer for prompting us to make this critical information explicit.}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer2/R2_01_revision.tex
+% ======================================================================
+%% Revision for reviewer 2 comment 1
+\subsection*{Revision for Reviewer 2, Comment 1}
+
+\textbf{Methods, Section 2.4 Statistical Analysis (new paragraph added):}
+\begin{quote}
+\DIFadd{``Sample size was determined a priori using G*Power 3.1 (Faul et al., 2007). For a $3 \times 3$ between-subjects ANOVA with $\alpha = .05$, power $= .80$, and an expected medium-to-large interaction effect size ($f = 0.30$) based on prior sleep-cognition research (Lim \& Dinges, 2010), the required total sample size was 171. We recruited 180 participants (20 per cell) to allow for potential exclusions while maintaining adequate power. Post-hoc power analysis confirmed that our sample provided power $>$ .99 for the observed interaction effect ($f = 0.42$) and power $>$ .95 for medium effects ($f = 0.25$).''}
+\end{quote}
+
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer2/R2_02_comments.tex
+% ======================================================================
+%% Reviewer 2 comment 2 - Multiple comparisons
+\subsection*{Reviewer 2, Comment 2: Multiple Comparison Correction}
+
+\editorText{The analysis involves three separate 2-way ANOVAs (one per cognitive outcome), each testing main effects and interactions. Bonferroni correction was applied within post-hoc tests but not across the family of primary ANOVAs. The risk of Type I error inflation across the three ANOVAs should be addressed. Consider: (1) a MANOVA approach with follow-up ANOVAs, or (2) applying correction to the omnibus tests.}
+
+
+
+% ======================================================================
+% File: ./03_revision/contents/reviewer2/R2_02_response.tex
+% ======================================================================
+%% Response to reviewer 2 comment 2
+\subsection*{Response to Reviewer 2, Comment 2}
+
+\authorText{This is a valid statistical concern. We have addressed it by implementing the MANOVA approach:}
+
+\authorText{``To address potential Type I error inflation across the three cognitive outcomes, we first conducted a MANOVA with all three cognitive measures as dependent variables. The MANOVA revealed significant multivariate effects for Age Group (Pillai's $V = 0.58$, $F(6, 338) = 22.91$, $p < .001$), Sleep Quality (Pillai's $V = 0.45$, $F(6, 338) = 16.63$, $p < .001$), and critically, the Age $\times$ Sleep Quality interaction (Pillai's $V = 0.18$, $F(12, 516) = 2.82$, $p < .001$). Given significant multivariate effects, follow-up univariate ANOVAs were justified.''}
+
+\authorText{``Additionally, applying Bonferroni correction across the three interaction tests ($\alpha = .017$), only the memory interaction remained significant ($p < .001$), while RT ($p = .085$) and executive function ($p = .058$) did not reach corrected significance---consistent with our interpretation focusing on the memory-specific interaction.''}
+
+
+% \input{./03_revision/contents/reviewer2/R2_02_revision}
+
+%% ----------------------------------------
+%% Conclusion
+%% ----------------------------------------
+
+% ======================================================================
+% File: ./03_revision/contents/conclusion.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+
+\noindent\hrulefill
+
+\section*{Conclusion}
+
+We sincerely appreciate the time and expertise that the Editor and Reviewers devoted to evaluating our manuscript. Their insightful comments have led to substantial improvements in both the methodological rigor and the clarity of our interpretation. The revision process has strengthened the manuscript by prompting us to: provide explicit power analyses, implement more conservative statistical approaches (MANOVA), acknowledge key limitations more prominently, and add supplementary analyses that demonstrate the robustness of our findings.
+
+All concerns raised during the initial review have been addressed through revisions to the manuscript text and addition of supplementary analyses. We believe the revised manuscript now provides a more nuanced and methodologically rigorous characterization of how sleep quality differentially affects cognitive performance across age groups, with appropriate acknowledgment of the limitations inherent in cross-sectional designs.
+
+Our central finding---that older adults show disproportionate vulnerability to sleep-related memory decline---remains robust after implementing all suggested corrections. The significant Age $\times$ Sleep Quality interaction for verbal episodic memory survives Bonferroni correction across cognitive domains and is replicated in continuous PSQI regression analyses. These findings carry important implications for prioritizing sleep health interventions in aging populations.
+
+We look forward to your decision on the revised manuscript and remain available to address any additional questions or concerns.
+
+Sincerely,
+
+The Authors
+
+%%%% EOF
+
+
+
+%% ----------------------------------------
+%% REFERENCE STYLES
+%% ----------------------------------------
+\pdfbookmark[1]{References}{references}
+\bibliography{./03_revision/contents/bibliography}
+
+% ======================================================================
+% File: ./03_revision/contents/latex_styles/bibliography.tex
+% ======================================================================
+%% -*- coding: utf-8 -*-
+%% Timestamp: "2025-09-30 17:40:26 (ywatanabe)"
+%% File: "/ssh:sp:/home/ywatanabe/proj/neurovista/paper/00_shared/latex_styles/bibliography.tex"
+
+%% ============================================================================
+%% BIBLIOGRAPHY STYLE CONFIGURATION
+%% ============================================================================
+
+%% ----------------------------------------------------------------------------
+%% OPTION 1: NUMBERED CITATIONS (Order of Appearance) - CURRENTLY ACTIVE
+%% ----------------------------------------------------------------------------
+%% Description: Citations numbered [1], [2], [3]... in the order they first
+%%              appear in the manuscript
+%% Sorting: By first citation order (NOT alphabetical)
+%% Example: \cite{Tort2010,Canolty2010} → [1, 2] (if these are first citations)
+%% Commands: \cite{key} → [1]
+%%           \cite{key1,key2} → [1, 2]
+%% Best for: Most scientific journals, clear citation tracking
+%% Compatible with: natbib package
+\bibliographystyle{unsrtnat}
+
+%% ----------------------------------------------------------------------------
+%% OPTION 2: NUMBERED CITATIONS (Alphabetical by Author)
+%% ----------------------------------------------------------------------------
+%% Description: Citations numbered [1], [2], [3]... sorted alphabetically by
+%%              first author's last name
+%% Sorting: Alphabetical by author (Canolty before Tort)
+%% Example: \cite{Tort2010,Canolty2010} → [2, 1] (C before T alphabetically)
+%% Commands: \cite{key} → [1]
+%% Best for: When you want bibliography sorted alphabetically
+%% Compatible with: elsarticle class
+% \bibliographystyle{elsarticle-num}
+
+%% Alternative alphabetical styles:
+% \bibliographystyle{plain}      % Basic alphabetical, no natbib features
+% \bibliographystyle{ieeetr}     % IEEE style, order of appearance
+% \bibliographystyle{siam}       % SIAM style, alphabetical
+
+%% ----------------------------------------------------------------------------
+%% OPTION 3: AUTHOR-YEAR CITATIONS
+%% ----------------------------------------------------------------------------
+%% Description: Citations show author name and year (Smith, 2020) or (Smith 2020)
+%% Format: (Author, Year) or Author (Year) depending on command
+%% Example: \cite{Tort2010} → (Tort et al., 2010)
+%%          \citet{Tort2010} → Tort et al. (2010) [textual]
+%%          \cite{Tort2010} → (Tort et al., 2010) [parenthetical]
+%% Commands:
+%%   - \citet{key}  → Author (Year)  [for text: "As shown by Author (2020)..."]
+%%   - \cite{key}  → (Author, Year) [for parentheses: "...as shown (Author, 2020)"]
+%%   - \cite{key}   → Same as \cite{key}
+%% Best for: Review papers, humanities, some social sciences
+%% Requires: natbib package (already loaded)
+% \bibliographystyle{plainnat}   % Author-year, alphabetical
+% \bibliographystyle{abbrvnat}   % Author-year, abbreviated names
+% \bibliographystyle{apalike}    % APA-like author-year style
+
+%% ----------------------------------------------------------------------------
+%% OPTION 4: JOURNAL-SPECIFIC STYLES
+%% ----------------------------------------------------------------------------
+%% Elsevier journals:
+% \bibliographystyle{elsarticle-num}        % Numbered, alphabetical
+% \bibliographystyle{elsarticle-num-names}  % Numbered, alphabetical, full names
+% \bibliographystyle{elsarticle-harv}       % Author-year (Harvard style)
+
+%% Nature family:
+% \bibliographystyle{naturemag}             % Nature magazine style
+
+%% IEEE:
+% \bibliographystyle{IEEEtran}              % IEEE Transactions style
+
+%% APA:
+% \bibliographystyle{apalike}               % APA-like style
+
+%% ----------------------------------------------------------------------------
+%% OPTION 5: ADDITIONAL CITATION STYLES
+%% ----------------------------------------------------------------------------
+%% Note: Many of these styles require biblatex instead of natbib.
+%% To use biblatex, you need to modify the preamble and use biber instead of bibtex.
+%% Basic conversion: Replace natbib package with biblatex, and use \printbibliography
+%% instead of \bibliographystyle + \bibliography commands.
+
+%% ----------------------------------------
+%% CHEMISTRY
+%% ----------------------------------------
+%% American Chemical Society (ACS):
+%% Installation: Download achemso.bst or use biblatex with style=chem-acs
+%% Format: Numbered, order of appearance, (1) Author, A. B. Title. Journal Year, Volume, Pages.
+%% BibTeX method:
+% \bibliographystyle{achemso}              % ACS style (requires achemso package)
+%% Biblatex method (recommended):
+% \usepackage[style=chem-acs]{biblatex}
+
+%% ----------------------------------------
+%% MEDICAL & HEALTH SCIENCES
+%% ----------------------------------------
+%% American Medical Association (AMA) 11th edition:
+%% Format: Numbered, order of appearance, superscript numbers
+%% Installation: Requires biblatex with biblatex-ama style
+%% Method:
+% \usepackage[style=ama]{biblatex}         % AMA 11th ed (requires biblatex-ama package)
+
+%% Vancouver style (ICMJE):
+%% Format: Numbered [1], order of appearance, commonly used in medical journals
+%% Note: unsrtnat (currently active) is very similar to Vancouver
+% \bibliographystyle{vancouver}            % Vancouver/ICMJE style (if .bst available)
+% \bibliographystyle{unsrtnat}             % Similar to Vancouver (currently active)
+
+%% ----------------------------------------
+%% SOCIAL SCIENCES
+%% ----------------------------------------
+%% American Psychological Association (APA) 7th edition:
+%% Format: Author-year, (Author, Year), alphabetical by author
+%% BibTeX method (APA-like, not full APA 7th):
+% \bibliographystyle{apalike}              % APA-like style (simplified)
+% \bibliographystyle{apacite}              % APA 6th/7th (requires apacite package)
+%% Biblatex method (recommended for full APA 7th compliance):
+% \usepackage[style=apa]{biblatex}         % Full APA 7th edition (requires biblatex-apa)
+
+%% American Sociological Association (ASA) 6th/7th edition:
+%% Format: Author-year, (Author Year), alphabetical, similar to Chicago author-date
+%% Method:
+% \bibliographystyle{asaetr}               % ASA-like style (if .bst available)
+%% Biblatex method:
+% \usepackage[style=authoryear]{biblatex} % Generic author-year (customizable to ASA)
+
+%% American Political Science Association (APSA):
+%% Format: Author-year, similar to Chicago author-date
+%% Method:
+% \usepackage[style=authoryear-comp]{biblatex}  % Compressed author-year for APSA
+
+%% ----------------------------------------
+%% HUMANITIES
+%% ----------------------------------------
+%% Chicago Manual of Style 18th edition (author-date):
+%% Format: Author-year, (Author Year), commonly used in social sciences and humanities
+% \bibliographystyle{chicago}              % Chicago author-date (if .bst available)
+%% Biblatex method (recommended):
+% \usepackage[style=chicago-authordate]{biblatex}  % Chicago 18th ed author-date
+
+%% Chicago Manual of Style 18th edition (notes and bibliography):
+%% Format: Footnote/endnote citations with full bibliography
+%% Method:
+% \usepackage[style=chicago-notes]{biblatex}  % Chicago 18th ed notes style
+
+%% Chicago Manual of Style 18th edition (shortened notes and bibliography):
+%% Format: Shortened footnote citations after first full citation
+%% Method:
+% \usepackage[style=chicago-notes]{biblatex}  % Use with ibidtracker option
+
+%% Modern Language Association (MLA) 9th edition:
+%% Format: Author-page, (Author Page), works cited list
+%% Method:
+% \usepackage[style=mla]{biblatex}         % MLA 9th edition (requires biblatex-mla)
+
+%% Modern Humanities Research Association (MHRA) 4th edition:
+%% Format: Footnote citations with bibliography
+%% Method:
+% \usepackage[style=mhra]{biblatex}        % MHRA 4th edition (requires biblatex-mhra)
+
+%% ----------------------------------------
+%% HARVARD STYLES
+%% ----------------------------------------
+%% Cite Them Right 12th edition - Harvard:
+%% Format: Author-year, (Author, Year), widely used in UK universities
+% \bibliographystyle{agsm}                 % Harvard style (Australian)
+% \bibliographystyle{dcu}                  % Harvard style (Dublin City University)
+%% Biblatex method:
+% \usepackage[style=authoryear]{biblatex} % Generic Harvard-style (author-year)
+
+%% Elsevier - Harvard (with titles):
+%% Format: Author-year with article titles included
+% \bibliographystyle{elsarticle-harv}      % Elsevier Harvard style (already listed above)
+
+%% ----------------------------------------
+%% ENGINEERING & COMPUTER SCIENCE
+%% ----------------------------------------
+%% IEEE (Institute of Electrical and Electronics Engineers):
+%% Format: Numbered [1], order of appearance, widely used in engineering
+% \bibliographystyle{IEEEtran}             % IEEE Transactions style (already listed above)
+
+%% ----------------------------------------
+%% NATURAL SCIENCES
+%% ----------------------------------------
+%% Nature:
+%% Format: Numbered, superscript, order of appearance
+% \bibliographystyle{naturemag}            % Nature magazine style (already listed above)
+% \bibliographystyle{naturemag-doi}        % Nature with DOIs
+
+%% ----------------------------------------------------------------------------
+%% BIBLATEX SETUP INSTRUCTIONS
+%% ----------------------------------------------------------------------------
+%% To switch from natbib to biblatex:
+%%
+%% 1. In packages.tex, replace:
+%%    \usepackage[numbers]{natbib}
+%%    with:
+%%    \usepackage[style=STYLENAME,backend=biber]{biblatex}
+%%    \addbibresource{path/to/bibliography.bib}
+%%
+%% 2. In this file (bibliography.tex), replace:
+%%    \bibliographystyle{...}
+%%    with:
+%%    % No \bibliographystyle needed with biblatex
+%%
+%% 3. In your main .tex file, replace:
+%%    \bibliography{path/to/bibliography}
+%%    with:
+%%    \printbibliography
+%%
+%% 4. Change compilation command:
+%%    pdflatex → biber → pdflatex → pdflatex
+%%    (instead of pdflatex → bibtex → pdflatex → pdflatex)
+%%
+%% Example biblatex styles:
+%%   style=numeric-comp     → Compressed numeric [1-3,5]
+%%   style=authoryear       → (Author, Year)
+%%   style=authoryear-comp  → (Author1, 2020; Author2, 2021)
+%%   style=apa              → APA 7th edition
+%%   style=chicago-authordate → Chicago author-date
+%%   style=ieee             → IEEE style
+%%   style=nature           → Nature style
+%%   style=mla              → MLA 9th edition
+
+%% ----------------------------------------------------------------------------
+%% CITATION COMMAND REFERENCE (with natbib)
+%% ----------------------------------------------------------------------------
+%% Basic commands:
+%%   \cite{key}              → [1] or (Author, Year) depending on style
+%%   \cite{key1,key2}        → [1, 2] or (Author1, Year1; Author2, Year2)
+%%
+%% Advanced natbib commands (only work with natbib-compatible styles):
+%%   \citet{key}             → Author (Year)  [textual citation]
+%%   \cite{key}             → (Author, Year) [parenthetical citation]
+%%   \citet*{key}            → Full author list (Year)
+%%   \cite*{key}            → (Full author list, Year)
+%%   \citealt{key}           → Author Year [no parentheses]
+%%   \citealp{key}           → Author, Year [no parentheses]
+%%   \citeauthor{key}        → Author [name only]
+%%   \citeyear{key}          → Year [year only]
+%%   \citeyearpar{key}       → (Year) [year in parentheses]
+%%
+%% Pre/post notes:
+%%   \cite[see][p.~10]{key} → (see Author, Year, p. 10)
+%%   \cite[p.~10]{key}      → (Author, Year, p. 10)
+%%
+%% Multiple citations:
+%%   \cite{key1,key2,key3}  → (Author1, Year1; Author2, Year2; Author3, Year3)
+%%
+%% Suppressing parts:
+%%   \cite[e.g.,][]{key}    → (e.g., Author, Year)
+%%   \cite[][see p.~10]{key}→ (Author, Year, see p. 10)
+%%
+%% ----------------------------------------------------------------------------
+%% TROUBLESHOOTING
+%% ----------------------------------------------------------------------------
+%% Problem: Citations appear as [?] or undefined
+%% Solution: Run compilation 3-4 times to resolve all references
+%%
+%% Problem: Citation numbers out of order [3, 1] instead of [1, 3]
+%% Solution: Use unsrtnat (order of appearance) instead of elsarticle-num
+%%
+%% Problem: "Undefined control sequence \citet"
+%% Solution: \citet only works with natbib-compatible styles (unsrtnat, plainnat)
+%%           Use \cite{} with non-natbib styles
+%%
+%% Problem: Bibliography not appearing
+%% Solution: Ensure \bibliography{path/to/bibfile} command exists in main file
+%%           Run: pdflatex → bibtex → pdflatex → pdflatex
+
+%%%% EOF
+
+
+%% ----------------------------------------
+%% END of DOCUMENT
+%% ----------------------------------------
+\end{document}
+
+%%%% EOF

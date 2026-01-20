@@ -1,0 +1,43 @@
+%% -*- coding: utf-8 -*-
+
+\section{Methods}
+
+\subsection{Participants}
+
+A total of 180 community-dwelling adults participated in this cross-sectional study. Participants were recruited to achieve balanced representation across three age groups: young adults (18--35 years, $n = 60$), middle-aged adults (36--55 years, $n = 60$), and older adults (56--75 years, $n = 60$). Within each age group, participants were further stratified by sleep quality based on Pittsburgh Sleep Quality Index (PSQI) scores into three categories: good sleepers (PSQI 0--5, $n = 20$ per age group), moderate sleepers (PSQI 6--10, $n = 20$ per age group), and poor sleepers (PSQI $>$ 10, $n = 20$ per age group). This factorial design yielded nine cells with 20 participants each.
+
+Exclusion criteria included: (1) diagnosed sleep disorders (e.g., sleep apnea, insomnia disorder, restless leg syndrome); (2) neurological conditions (e.g., stroke, traumatic brain injury, dementia); (3) current major psychiatric disorders; (4) use of sedative or stimulant medications; (5) shift work or transmeridian travel within the past month; and (6) uncorrected visual or hearing impairments that would interfere with cognitive testing. All participants provided written informed consent. The study protocol was approved by the institutional ethics review board and conducted in accordance with the Declaration of Helsinki.
+
+\subsection{Sleep Quality Assessment}
+
+Sleep quality was assessed using the Pittsburgh Sleep Quality Index (PSQI), a 19-item self-report questionnaire that evaluates sleep quality over the preceding month~\cite{buysse1989pittsburgh}. The PSQI yields seven component scores (subjective sleep quality, sleep latency, sleep duration, habitual sleep efficiency, sleep disturbances, use of sleep medication, and daytime dysfunction), which sum to a global score ranging from 0 to 21. Higher scores indicate poorer sleep quality, with a global score $>$ 5 traditionally indicating clinically significant sleep disturbance. The PSQI demonstrates good internal consistency (Cronbach's $\alpha$ = 0.83) and test-retest reliability ($r$ = 0.85)~\cite{mollayeva2016pittsburgh}.
+
+In addition to PSQI categorical classification, average nightly sleep duration was recorded in hours based on participant self-report.
+
+\subsection{Cognitive Assessments}
+
+Participants completed a battery of computerized cognitive tasks assessing three domains:
+
+\subsubsection{Reaction Time}
+
+Simple and choice reaction time were measured using a computerized paradigm. Participants responded to visual stimuli presented centrally on a computer monitor by pressing a designated response key. The primary outcome measure was mean reaction time (ms) across 50 trials, with anticipatory responses ($<$ 100 ms) and excessively slow responses ($>$ 2000 ms) excluded from analysis.
+
+\subsubsection{Episodic Memory}
+
+Episodic memory was assessed using a word list learning task. Participants studied a list of 15 unrelated common nouns presented sequentially (2 s per word), followed by a 20-minute delay during which distractor tasks were completed. Recall was assessed via free recall, with the number of correctly recalled words (max = 15) multiplied by a standardization factor to yield scores on a 0--100 scale.
+
+\subsubsection{Executive Function}
+
+Executive function was assessed using a modified Stroop task measuring inhibitory control and cognitive flexibility. Participants completed congruent trials (color word matching ink color) and incongruent trials (color word conflicting with ink color) across 60 trials. The primary outcome was an efficiency score calculated from accuracy and response time, transformed to a 0--100 scale with higher scores indicating better performance.
+
+All cognitive testing was conducted in a quiet, well-lit room between 09:00 and 12:00 to minimize circadian effects. Participants were instructed to refrain from caffeine and alcohol for 12 hours prior to testing.
+
+\subsection{Statistical Analysis}
+
+Descriptive statistics (means, standard deviations) were calculated for all variables stratified by age group and sleep quality category. The primary analyses employed $3 \times 3$ (Age Group $\times$ Sleep Quality) factorial ANOVAs to examine main effects and interaction effects for each cognitive outcome. Partial eta squared ($\eta^2_p$) quantified effect sizes, with values of 0.01, 0.06, and 0.14 interpreted as small, medium, and large effects, respectively~\cite{cohen1988statistical}.
+
+For significant interactions, post-hoc pairwise comparisons were conducted within each age group, comparing sleep quality categories using independent-samples $t$-tests with Bonferroni correction for multiple comparisons ($\alpha = 0.05 / 3 = 0.017$). Cohen's $d$ effect sizes were calculated for all pairwise comparisons, with values of 0.2, 0.5, and 0.8 interpreted as small, medium, and large effects.
+
+Pearson correlation coefficients examined bivariate relationships among all continuous variables. All statistical analyses were conducted using Python (scipy.stats, pandas) and the SciTeX framework~\cite{watanabe2025scitex}. Statistical significance was set at $p < .05$ (two-tailed) for omnibus tests.
+
+%%%% EOF
