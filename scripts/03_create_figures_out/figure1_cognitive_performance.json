@@ -1,0 +1,1513 @@
+{
+    "scitex_schema": "scitex.plt.figure.editable",
+    "scitex_schema_version": "0.3.0",
+    "meta": {
+        "title": "",
+        "description": "",
+        "exported_at": "2026-01-20T11:59:51.728919"
+    },
+    "figure": {
+        "size_px": [
+            1417,
+            330
+        ],
+        "dpi": 300,
+        "figsize_inches": [
+            4.724409448818897,
+            1.1023622047244095
+        ]
+    },
+    "axes": {
+        "ax_00": {
+            "bbox_px": {
+                "x0": 115,
+                "y0": 61,
+                "x1": 470,
+                "y1": 236
+            },
+            "position": [
+                0.08139746481481482,
+                0.2861022301587301,
+                0.2508180333333332,
+                0.5272690019841271
+            ],
+            "xlim": [
+                -0.5125,
+                2.5125
+            ],
+            "ylim": [
+                0.0,
+                481.217964962112
+            ]
+        },
+        "ax_01": {
+            "bbox_px": {
+                "x0": 582,
+                "y0": 61,
+                "x1": 937,
+                "y1": 236
+            },
+            "position": [
+                0.4107914462962962,
+                0.2861022301587301,
+                0.25081803333333313,
+                0.5272690019841271
+            ],
+            "xlim": [
+                -0.5125,
+                2.5125
+            ],
+            "ylim": [
+                0.0,
+                82.73234930978869
+            ]
+        },
+        "ax_02": {
+            "bbox_px": {
+                "x0": 1049,
+                "y0": 61,
+                "x1": 1404,
+                "y1": 236
+            },
+            "position": [
+                0.7403618166666665,
+                0.2861022301587301,
+                0.2508180333333334,
+                0.5272690019841271
+            ],
+            "xlim": [
+                -0.5125,
+                2.5125
+            ],
+            "ylim": [
+                0.0,
+                78.92051695475108
+            ]
+        }
+    },
+    "elements": {
+        "ax_00_line_00": {
+            "id": "ax_00_line_00",
+            "axes_id": "ax_00",
+            "element_type": "line",
+            "label": "line_0",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 31,
+                    "y0": 44,
+                    "x1": 266,
+                    "y1": 78
+                },
+                "path_simplified": [
+                    [
+                        30.8,
+                        77.7
+                    ],
+                    [
+                        148.2,
+                        62.9
+                    ],
+                    [
+                        265.5,
+                        43.6
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_line_01": {
+            "id": "ax_00_line_01",
+            "axes_id": "ax_00",
+            "element_type": "line",
+            "label": "line_1",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 31,
+                    "y0": 37,
+                    "x1": 266,
+                    "y1": 72
+                },
+                "path_simplified": [
+                    [
+                        30.8,
+                        71.9
+                    ],
+                    [
+                        148.2,
+                        56.1
+                    ],
+                    [
+                        265.5,
+                        37.0
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_line_02": {
+            "id": "ax_00_line_02",
+            "axes_id": "ax_00",
+            "element_type": "line",
+            "label": "line_2",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 60,
+                    "y0": 35,
+                    "x1": 295,
+                    "y1": 68
+                },
+                "path_simplified": [
+                    [
+                        60.1,
+                        67.8
+                    ],
+                    [
+                        177.5,
+                        60.7
+                    ],
+                    [
+                        294.9,
+                        35.5
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_line_03": {
+            "id": "ax_00_line_03",
+            "axes_id": "ax_00",
+            "element_type": "line",
+            "label": "line_3",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 60,
+                    "y0": 28,
+                    "x1": 295,
+                    "y1": 62
+                },
+                "path_simplified": [
+                    [
+                        60.1,
+                        62.2
+                    ],
+                    [
+                        177.5,
+                        55.4
+                    ],
+                    [
+                        294.9,
+                        28.1
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_line_04": {
+            "id": "ax_00_line_04",
+            "axes_id": "ax_00",
+            "element_type": "line",
+            "label": "line_4",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 89,
+                    "y0": 15,
+                    "x1": 324,
+                    "y1": 61
+                },
+                "path_simplified": [
+                    [
+                        89.5,
+                        60.8
+                    ],
+                    [
+                        206.8,
+                        50.9
+                    ],
+                    [
+                        324.2,
+                        15.1
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_line_05": {
+            "id": "ax_00_line_05",
+            "axes_id": "ax_00",
+            "element_type": "line",
+            "label": "line_5",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 89,
+                    "y0": 8,
+                    "x1": 324,
+                    "y1": 55
+                },
+                "path_simplified": [
+                    [
+                        89.5,
+                        54.5
+                    ],
+                    [
+                        206.8,
+                        43.3
+                    ],
+                    [
+                        324.2,
+                        8.3
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_linecoll_00": {
+            "id": "ax_00_linecoll_00",
+            "axes_id": "ax_00",
+            "element_type": "line_collection",
+            "label": "linecoll_0",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_linecoll_01": {
+            "id": "ax_00_linecoll_01",
+            "axes_id": "ax_00",
+            "element_type": "line_collection",
+            "label": "linecoll_1",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_linecoll_02": {
+            "id": "ax_00_linecoll_02",
+            "axes_id": "ax_00",
+            "element_type": "line_collection",
+            "label": "linecoll_2",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_00_bars": {
+            "id": "ax_00_bars",
+            "axes_id": "ax_00",
+            "element_type": "bar",
+            "label": "bars",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 16,
+                    "y0": 11,
+                    "x1": 338,
+                    "y1": 175
+                },
+                "rectangles": [
+                    {
+                        "x": 16.1,
+                        "y": 74.8,
+                        "width": 29.3,
+                        "height": 100.2
+                    },
+                    {
+                        "x": 133.5,
+                        "y": 59.5,
+                        "width": 29.3,
+                        "height": 115.5
+                    },
+                    {
+                        "x": 250.8,
+                        "y": 40.3,
+                        "width": 29.3,
+                        "height": 134.7
+                    },
+                    {
+                        "x": 45.5,
+                        "y": 65.0,
+                        "width": 29.3,
+                        "height": 110.0
+                    },
+                    {
+                        "x": 162.8,
+                        "y": 58.1,
+                        "width": 29.3,
+                        "height": 116.9
+                    },
+                    {
+                        "x": 280.2,
+                        "y": 31.8,
+                        "width": 29.3,
+                        "height": 143.2
+                    },
+                    {
+                        "x": 74.8,
+                        "y": 57.7,
+                        "width": 29.3,
+                        "height": 117.3
+                    },
+                    {
+                        "x": 192.2,
+                        "y": 47.1,
+                        "width": 29.3,
+                        "height": 127.9
+                    },
+                    {
+                        "x": 309.5,
+                        "y": 11.7,
+                        "width": 29.3,
+                        "height": 163.3
+                    }
+                ]
+            },
+            "style": {
+                "facecolor": [
+                    0.1803921568627451,
+                    0.49019607843137253,
+                    0.19607843137254902,
+                    1.0
+                ],
+                "edgecolor": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "linewidth": 0.5669291338582677,
+                "alpha": null
+            },
+            "editable_styles": [
+                "facecolor",
+                "edgecolor",
+                "alpha",
+                "linewidth"
+            ],
+            "zorder": 1,
+            "visible": true
+        },
+        "ax_00_text_00": {
+            "id": "ax_00_text_00",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "A",
+            "text": "A",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": -59,
+                    "y0": -39,
+                    "x1": -35,
+                    "y1": -8
+                },
+                "anchor": {
+                    "x": 48.4,
+                    "y": 174.6
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "black",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "sans-serif"
+                ],
+                "alpha": null,
+                "ha": "right",
+                "va": "bottom",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_01_line_00": {
+            "id": "ax_01_line_00",
+            "axes_id": "ax_01",
+            "element_type": "line",
+            "label": "line_0",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 31,
+                    "y0": 15,
+                    "x1": 266,
+                    "y1": 50
+                },
+                "path_simplified": [
+                    [
+                        30.8,
+                        15.3
+                    ],
+                    [
+                        148.2,
+                        29.3
+                    ],
+                    [
+                        265.5,
+                        50.5
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_line_01": {
+            "id": "ax_01_line_01",
+            "axes_id": "ax_01",
+            "element_type": "line",
+            "label": "line_1",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 31,
+                    "y0": 8,
+                    "x1": 266,
+                    "y1": 44
+                },
+                "path_simplified": [
+                    [
+                        30.8,
+                        8.3
+                    ],
+                    [
+                        148.2,
+                        23.4
+                    ],
+                    [
+                        265.5,
+                        43.7
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_line_02": {
+            "id": "ax_01_line_02",
+            "axes_id": "ax_01",
+            "element_type": "line",
+            "label": "line_2",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 60,
+                    "y0": 29,
+                    "x1": 295,
+                    "y1": 52
+                },
+                "path_simplified": [
+                    [
+                        60.1,
+                        29.3
+                    ],
+                    [
+                        177.5,
+                        41.5
+                    ],
+                    [
+                        294.9,
+                        52.3
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_line_03": {
+            "id": "ax_01_line_03",
+            "axes_id": "ax_01",
+            "element_type": "line",
+            "label": "line_3",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 60,
+                    "y0": 21,
+                    "x1": 295,
+                    "y1": 47
+                },
+                "path_simplified": [
+                    [
+                        60.1,
+                        20.8
+                    ],
+                    [
+                        177.5,
+                        34.5
+                    ],
+                    [
+                        294.9,
+                        46.5
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_line_04": {
+            "id": "ax_01_line_04",
+            "axes_id": "ax_01",
+            "element_type": "line",
+            "label": "line_4",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 89,
+                    "y0": 44,
+                    "x1": 324,
+                    "y1": 92
+                },
+                "path_simplified": [
+                    [
+                        89.5,
+                        44.8
+                    ],
+                    [
+                        206.8,
+                        43.8
+                    ],
+                    [
+                        324.2,
+                        92.5
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_line_05": {
+            "id": "ax_01_line_05",
+            "axes_id": "ax_01",
+            "element_type": "line",
+            "label": "line_5",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 89,
+                    "y0": 37,
+                    "x1": 324,
+                    "y1": 85
+                },
+                "path_simplified": [
+                    [
+                        89.5,
+                        37.5
+                    ],
+                    [
+                        206.8,
+                        36.7
+                    ],
+                    [
+                        324.2,
+                        84.9
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_linecoll_00": {
+            "id": "ax_01_linecoll_00",
+            "axes_id": "ax_01",
+            "element_type": "line_collection",
+            "label": "linecoll_0",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_linecoll_01": {
+            "id": "ax_01_linecoll_01",
+            "axes_id": "ax_01",
+            "element_type": "line_collection",
+            "label": "linecoll_1",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_linecoll_02": {
+            "id": "ax_01_linecoll_02",
+            "axes_id": "ax_01",
+            "element_type": "line_collection",
+            "label": "linecoll_2",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_01_bars": {
+            "id": "ax_01_bars",
+            "axes_id": "ax_01",
+            "element_type": "bar",
+            "label": "bars",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 16,
+                    "y0": 11,
+                    "x1": 338,
+                    "y1": 175
+                },
+                "rectangles": [
+                    {
+                        "x": 16.1,
+                        "y": 11.8,
+                        "width": 29.3,
+                        "height": 163.2
+                    },
+                    {
+                        "x": 133.5,
+                        "y": 26.3,
+                        "width": 29.3,
+                        "height": 148.7
+                    },
+                    {
+                        "x": 250.8,
+                        "y": 47.1,
+                        "width": 29.3,
+                        "height": 127.9
+                    },
+                    {
+                        "x": 45.5,
+                        "y": 25.1,
+                        "width": 29.3,
+                        "height": 149.9
+                    },
+                    {
+                        "x": 162.8,
+                        "y": 38.0,
+                        "width": 29.3,
+                        "height": 137.0
+                    },
+                    {
+                        "x": 280.2,
+                        "y": 49.4,
+                        "width": 29.3,
+                        "height": 125.6
+                    },
+                    {
+                        "x": 74.8,
+                        "y": 41.1,
+                        "width": 29.3,
+                        "height": 133.9
+                    },
+                    {
+                        "x": 192.2,
+                        "y": 40.2,
+                        "width": 29.3,
+                        "height": 134.8
+                    },
+                    {
+                        "x": 309.5,
+                        "y": 88.7,
+                        "width": 29.3,
+                        "height": 86.3
+                    }
+                ]
+            },
+            "style": {
+                "facecolor": [
+                    0.1803921568627451,
+                    0.49019607843137253,
+                    0.19607843137254902,
+                    1.0
+                ],
+                "edgecolor": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "linewidth": 0.5669291338582677,
+                "alpha": null
+            },
+            "editable_styles": [
+                "facecolor",
+                "edgecolor",
+                "alpha",
+                "linewidth"
+            ],
+            "zorder": 1,
+            "visible": true
+        },
+        "ax_01_text_00": {
+            "id": "ax_01_text_00",
+            "axes_id": "ax_01",
+            "element_type": "text",
+            "label": "B",
+            "text": "B",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": -59,
+                    "y0": -39,
+                    "x1": -35,
+                    "y1": -8
+                },
+                "anchor": {
+                    "x": 48.4,
+                    "y": 172.8
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "black",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "sans-serif"
+                ],
+                "alpha": null,
+                "ha": "right",
+                "va": "bottom",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_02_line_00": {
+            "id": "ax_02_line_00",
+            "axes_id": "ax_02",
+            "element_type": "line",
+            "label": "line_0",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 31,
+                    "y0": 19,
+                    "x1": 266,
+                    "y1": 35
+                },
+                "path_simplified": [
+                    [
+                        30.8,
+                        19.1
+                    ],
+                    [
+                        148.2,
+                        23.6
+                    ],
+                    [
+                        265.5,
+                        34.7
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_line_01": {
+            "id": "ax_02_line_01",
+            "axes_id": "ax_02",
+            "element_type": "line",
+            "label": "line_1",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 31,
+                    "y0": 14,
+                    "x1": 266,
+                    "y1": 26
+                },
+                "path_simplified": [
+                    [
+                        30.8,
+                        14.5
+                    ],
+                    [
+                        148.2,
+                        17.8
+                    ],
+                    [
+                        265.5,
+                        26.5
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_line_02": {
+            "id": "ax_02_line_02",
+            "axes_id": "ax_02",
+            "element_type": "line",
+            "label": "line_2",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 60,
+                    "y0": 19,
+                    "x1": 295,
+                    "y1": 42
+                },
+                "path_simplified": [
+                    [
+                        60.1,
+                        33.7
+                    ],
+                    [
+                        177.5,
+                        19.5
+                    ],
+                    [
+                        294.9,
+                        42.3
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_line_03": {
+            "id": "ax_02_line_03",
+            "axes_id": "ax_02",
+            "element_type": "line",
+            "label": "line_3",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 60,
+                    "y0": 8,
+                    "x1": 295,
+                    "y1": 31
+                },
+                "path_simplified": [
+                    [
+                        60.1,
+                        24.6
+                    ],
+                    [
+                        177.5,
+                        8.3
+                    ],
+                    [
+                        294.9,
+                        31.2
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_line_04": {
+            "id": "ax_02_line_04",
+            "axes_id": "ax_02",
+            "element_type": "line",
+            "label": "line_4",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 89,
+                    "y0": 48,
+                    "x1": 324,
+                    "y1": 76
+                },
+                "path_simplified": [
+                    [
+                        89.5,
+                        47.8
+                    ],
+                    [
+                        206.8,
+                        48.1
+                    ],
+                    [
+                        324.2,
+                        75.6
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_line_05": {
+            "id": "ax_02_line_05",
+            "axes_id": "ax_02",
+            "element_type": "line",
+            "label": "line_5",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 89,
+                    "y0": 39,
+                    "x1": 324,
+                    "y1": 65
+                },
+                "path_simplified": [
+                    [
+                        89.5,
+                        39.8
+                    ],
+                    [
+                        206.8,
+                        39.3
+                    ],
+                    [
+                        324.2,
+                        65.1
+                    ]
+                ],
+                "path": null
+            },
+            "style": {
+                "color": "C0",
+                "linewidth": 0.5,
+                "linestyle": "None",
+                "alpha": null,
+                "marker": "_",
+                "markersize": 4.0
+            },
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "linestyle",
+                "alpha",
+                "marker"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_linecoll_00": {
+            "id": "ax_02_linecoll_00",
+            "axes_id": "ax_02",
+            "element_type": "line_collection",
+            "label": "linecoll_0",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_linecoll_01": {
+            "id": "ax_02_linecoll_01",
+            "axes_id": "ax_02",
+            "element_type": "line_collection",
+            "label": "linecoll_1",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_linecoll_02": {
+            "id": "ax_02_linecoll_02",
+            "axes_id": "ax_02",
+            "element_type": "line_collection",
+            "label": "linecoll_2",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": null
+            },
+            "style": {},
+            "editable_styles": [
+                "color",
+                "linewidth",
+                "alpha"
+            ],
+            "zorder": 2,
+            "visible": true
+        },
+        "ax_02_bars": {
+            "id": "ax_02_bars",
+            "axes_id": "ax_02",
+            "element_type": "bar",
+            "label": "bars",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 16,
+                    "y0": 13,
+                    "x1": 338,
+                    "y1": 175
+                },
+                "rectangles": [
+                    {
+                        "x": 16.1,
+                        "y": 16.8,
+                        "width": 29.3,
+                        "height": 158.2
+                    },
+                    {
+                        "x": 133.5,
+                        "y": 20.7,
+                        "width": 29.3,
+                        "height": 154.3
+                    },
+                    {
+                        "x": 250.8,
+                        "y": 30.6,
+                        "width": 29.3,
+                        "height": 144.4
+                    },
+                    {
+                        "x": 45.5,
+                        "y": 29.1,
+                        "width": 29.3,
+                        "height": 145.9
+                    },
+                    {
+                        "x": 162.8,
+                        "y": 13.9,
+                        "width": 29.3,
+                        "height": 161.1
+                    },
+                    {
+                        "x": 280.2,
+                        "y": 36.7,
+                        "width": 29.3,
+                        "height": 138.3
+                    },
+                    {
+                        "x": 74.8,
+                        "y": 43.8,
+                        "width": 29.3,
+                        "height": 131.2
+                    },
+                    {
+                        "x": 192.2,
+                        "y": 43.7,
+                        "width": 29.3,
+                        "height": 131.3
+                    },
+                    {
+                        "x": 309.5,
+                        "y": 70.3,
+                        "width": 29.3,
+                        "height": 104.7
+                    }
+                ]
+            },
+            "style": {
+                "facecolor": [
+                    0.1803921568627451,
+                    0.49019607843137253,
+                    0.19607843137254902,
+                    1.0
+                ],
+                "edgecolor": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "linewidth": 0.5669291338582677,
+                "alpha": null
+            },
+            "editable_styles": [
+                "facecolor",
+                "edgecolor",
+                "alpha",
+                "linewidth"
+            ],
+            "zorder": 1,
+            "visible": true
+        },
+        "ax_02_text_00": {
+            "id": "ax_02_text_00",
+            "axes_id": "ax_02",
+            "element_type": "text",
+            "label": "C",
+            "text": "C",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": -59,
+                    "y0": -39,
+                    "x1": -35,
+                    "y1": -8
+                },
+                "anchor": {
+                    "x": 48.4,
+                    "y": 172.7
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "black",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "sans-serif"
+                ],
+                "alpha": null,
+                "ha": "right",
+                "va": "bottom",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        }
+    },
+    "statistics": {},
+    "data": {},
+    "output": {
+        "format": "png",
+        "width_px": 1417,
+        "height_px": 330
+    }
+}

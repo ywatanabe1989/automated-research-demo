@@ -1,0 +1,904 @@
+figrecipe: '1.0'
+id: fig_88c866ff
+created: '2026-01-20T12:00:30.165812'
+matplotlib_version: 3.10.8
+figure:
+  figsize:
+    - 4.724409448818897
+    - 1.1023622047244095
+  dpi: 300
+  style:
+    axes_width_mm: 40
+    axes_height_mm: 28
+    axes_thickness_mm: 0.2
+    margins_left_mm: 1
+    margins_right_mm: 1
+    margins_bottom_mm: 1
+    margins_top_mm: 1
+    spacing_horizontal_mm: 10
+    spacing_vertical_mm: 15
+    ticks_length_mm: 0.8
+    ticks_thickness_mm: 0.2
+    ticks_direction: "out"
+    ticks_n_ticks_min: 3
+    ticks_n_ticks_max: 4
+    lines_trace_mm: 0.2
+    lines_errorbar_mm: 0.2
+    lines_errorbar_cap_mm: 0.8
+    markers_size_mm: 0.8
+    markers_scatter_mm: 0.8
+    markers_flier_mm: 0.8
+    markers_edge_width_mm:
+    boxplot_line_mm: 0.2
+    boxplot_whisker_mm: 0.2
+    boxplot_cap_mm: 0.2
+    boxplot_median_mm: 0.2
+    boxplot_median_color: "black"
+    boxplot_flier_edge_mm: 0.2
+    violinplot_line_mm: 0.2
+    violinplot_inner: "box"
+    violinplot_box_width_mm: 1.5
+    violinplot_whisker_mm: 0.2
+    violinplot_median_mm: 0.8
+    barplot_edge_mm: 0.2
+    histogram_edge_mm: 0.2
+    pie_text_pt: 6
+    pie_show_axes: false
+    imshow_show_axes: false
+    imshow_show_labels: false
+    fonts_family: "Arial"
+    fonts_axis_label_pt: 7
+    fonts_tick_label_pt: 7
+    fonts_title_pt: 8
+    fonts_suptitle_pt: 9
+    fonts_legend_pt: 6
+    fonts_annotation_pt: 6
+    padding_label_pt: 2.0
+    padding_tick_pt: 2.0
+    padding_title_pt: 4.0
+    output_dpi: 300
+    output_transparent: true
+    output_format: "pdf"
+    theme_mode: "light"
+    theme_colors:
+      figure_bg: "transparent"
+      axes_bg: "transparent"
+      legend_bg: "transparent"
+      text: "black"
+      spine: "black"
+      tick: "black"
+      grid: "#cccccc"
+    color_palette:
+      -   - 0
+          - 128
+          - 192
+      -   - 255
+          - 70
+          - 50
+      -   - 20
+          - 180
+          - 20
+      -   - 230
+          - 160
+          - 20
+      -   - 200
+          - 50
+          - 255
+      -   - 20
+          - 200
+          - 200
+      -   - 228
+          - 94
+          - 50
+      -   - 255
+          - 150
+          - 200
+    behavior_hide_top_spine: true
+    behavior_hide_right_spine: true
+    behavior_grid: false
+    behavior_auto_scale_axes: true
+    behavior_constrained_layout: true
+    margin_left_mm: 1
+    margin_right_mm: 1
+    margin_bottom_mm: 1
+    margin_top_mm: 1
+    space_w_mm: 10
+    space_h_mm: 15
+    tick_length_mm: 0.8
+    tick_thickness_mm: 0.2
+    n_ticks_min: 3
+    n_ticks_max: 4
+    trace_thickness_mm: 0.2
+    marker_size_mm: 0.8
+    font_family: "Arial"
+    axis_font_size_pt: 7
+    tick_font_size_pt: 7
+    title_font_size_pt: 8
+    suptitle_font_size_pt: 9
+    legend_font_size_pt: 6
+    label_pad_pt: 2.0
+    tick_pad_pt: 2.0
+    title_pad_pt: 4.0
+    dpi: 300
+    theme: "light"
+    hide_top_spine: true
+    hide_right_spine: true
+    grid: false
+    auto_scale_axes: true
+    constrained_layout: true
+  constrained_layout: true
+  panel_labels:
+    labels:
+      - A
+      - B
+      - C
+    loc: upper left
+    offset:
+      - -0.1
+      - 1.05
+    fontsize: 8
+    fontweight: bold
+    color: "black"
+    kwargs: {}
+axes:
+  ax_0_0:
+    calls:
+      - id: boxplot_000
+        function: boxplot
+        args:
+          - name: x
+            data:
+              -   - 290.7
+                  - 326.6
+                  - 285.8
+                  - 263.5
+                  - 322.4
+                  - 209.1
+                  - 275.2
+                  - 268.8
+                  - 226.8
+                  - 270.2
+                  - 334.0
+                  - 314.0
+                  - 258.5
+                  - 239.9
+                  - 289.8
+                  - 259.4
+                  - 276.8
+                  - 217.4
+                  - 320.1
+                  - 261.7
+              -   - 297.1
+                  - 363.8
+                  - 344.1
+                  - 296.0
+                  - 240.7
+                  - 338.7
+                  - 331.5
+                  - 297.2
+                  - 313.3
+                  - 317.9
+                  - 260.5
+                  - 294.8
+                  - 323.8
+                  - 294.6
+                  - 245.8
+                  - 232.6
+                  - 311.6
+                  - 302.5
+                  - 317.2
+                  - 325.5
+              -   - 344.0
+                  - 294.0
+                  - 376.2
+                  - 332.8
+                  - 306.6
+                  - 289.2
+                  - 344.8
+                  - 350.8
+                  - 406.9
+                  - 345.4
+                  - 348.2
+                  - 286.3
+                  - 337.7
+                  - 233.3
+                  - 306.3
+                  - 342.6
+                  - 313.0
+                  - 277.8
+                  - 293.3
+                  - 324.5
+              -   - 261.6
+                  - 263.0
+                  - 317.7
+                  - 389.9
+                  - 403.6
+                  - 325.9
+                  - 346.7
+                  - 242.7
+                  - 339.3
+                  - 277.6
+                  - 268.2
+                  - 326.4
+                  - 307.7
+                  - 365.0
+                  - 321.0
+                  - 316.1
+                  - 310.6
+                  - 336.8
+                  - 326.4
+                  - 305.9
+              -   - 370.9
+                  - 355.8
+                  - 293.6
+                  - 325.8
+                  - 351.1
+                  - 352.0
+                  - 296.5
+                  - 337.7
+                  - 331.3
+                  - 313.1
+                  - 331.1
+                  - 333.8
+                  - 355.2
+                  - 294.1
+                  - 280.4
+                  - 304.4
+                  - 264.7
+                  - 262.2
+                  - 314.3
+                  - 362.9
+              -   - 350.6
+                  - 404.3
+                  - 376.4
+                  - 373.6
+                  - 402.1
+                  - 341.8
+                  - 354.4
+                  - 409.5
+                  - 275.2
+                  - 381.6
+                  - 415.3
+                  - 322.7
+                  - 298.1
+                  - 391.0
+                  - 354.2
+                  - 305.0
+                  - 377.0
+                  - 342.5
+                  - 317.1
+                  - 243.3
+              -   - 387.1
+                  - 327.7
+                  - 399.0
+                  - 371.8
+                  - 258.2
+                  - 322.6
+                  - 370.7
+                  - 347.5
+                  - 422.2
+                  - 352.6
+                  - 406.4
+                  - 378.4
+                  - 364.4
+                  - 421.8
+                  - 434.8
+                  - 383.1
+                  - 363.0
+                  - 336.2
+                  - 374.4
+                  - 386.9
+              -   - 400.2
+                  - 390.5
+                  - 374.9
+                  - 320.8
+                  - 367.1
+                  - 392.4
+                  - 414.6
+                  - 410.0
+                  - 357.2
+                  - 471.7
+                  - 402.8
+                  - 401.1
+                  - 347.8
+                  - 485.9
+                  - 329.9
+                  - 327.3
+                  - 389.2
+                  - 435.8
+                  - 411.4
+                  - 444.7
+              -   - 429.4
+                  - 486.8
+                  - 434.5
+                  - 424.9
+                  - 422.0
+                  - 402.3
+                  - 539.9
+                  - 408.8
+                  - 468.0
+                  - 492.8
+                  - 431.6
+                  - 450.5
+                  - 391.6
+                  - 491.5
+                  - 430.9
+                  - 447.7
+                  - 428.2
+                  - 393.0
+                  - 506.7
+                  - 499.1
+            dtype: float64
+            _is_array_list: true
+        kwargs:
+          positions:
+            - 0
+            - 1
+            - 2
+            - 3.5
+            - 4.5
+            - 5.5
+            - 7.0
+            - 8.0
+            - 9.0
+          widths: 0.6
+          patch_artist: true
+          medianprops:
+            color: black
+            linewidth: 0.5
+          flierprops:
+            marker: .
+            markersize: 2
+        timestamp: '2026-01-20T12:00:30.441683'
+    decorations:
+      - id: set_xticks_000
+        function: set_xticks
+        args:
+          - name: ticks
+            data:
+              - 1
+              - 4.5
+              - 8
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.448787'
+      - id: set_xticklabels_000
+        function: set_xticklabels
+        args:
+          - name: labels
+            data:
+              - Young
+              - Middle
+              - Older
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.449831'
+      - id: set_xlabel_000
+        function: set_xlabel
+        args:
+          - name: xlabel
+            data: Age Group
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.450256'
+      - id: set_ylabel_000
+        function: set_ylabel
+        args:
+          - name: ylabel
+            data: RT (ms)
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.450656'
+      - id: set_title_000
+        function: set_title
+        args:
+          - name: label
+            data: Reaction Time (ms)
+        kwargs:
+          fontweight: bold
+        timestamp: '2026-01-20T12:00:30.451659'
+    bbox:
+      - 0.7395870529706787
+      - 0.28114916716269844
+      - 0.25159279702932114
+      - 0.5320252023809524
+  ax_0_1:
+    calls:
+      - id: boxplot_001
+        function: boxplot
+        args:
+          - name: x
+            data:
+              -   - 77.1
+                  - 82.9
+                  - 68.2
+                  - 83.7
+                  - 73.8
+                  - 76.5
+                  - 68.7
+                  - 73.4
+                  - 71.1
+                  - 70.2
+                  - 85.6
+                  - 87.4
+                  - 91.9
+                  - 79.7
+                  - 70.0
+                  - 81.8
+                  - 71.0
+                  - 65.2
+                  - 81.9
+                  - 82.6
+              -   - 90.7
+                  - 55.5
+                  - 59.8
+                  - 61.4
+                  - 71.5
+                  - 71.5
+                  - 75.2
+                  - 75.0
+                  - 73.4
+                  - 79.8
+                  - 62.2
+                  - 67.9
+                  - 86.2
+                  - 74.3
+                  - 70.7
+                  - 69.1
+                  - 70.4
+                  - 61.0
+                  - 62.4
+                  - 79.5
+              -   - 58.1
+                  - 59.7
+                  - 75.3
+                  - 56.9
+                  - 78.3
+                  - 61.7
+                  - 57.4
+                  - 64.4
+                  - 71.6
+                  - 70.1
+                  - 64.9
+                  - 53.4
+                  - 57.8
+                  - 69.6
+                  - 51.0
+                  - 72.3
+                  - 69.0
+                  - 54.8
+                  - 56.5
+                  - 62.8
+              -   - 74.3
+                  - 70.4
+                  - 60.3
+                  - 85.9
+                  - 65.2
+                  - 70.7
+                  - 75.1
+                  - 72.9
+                  - 72.4
+                  - 57.1
+                  - 79.2
+                  - 72.0
+                  - 66.6
+                  - 66.4
+                  - 68.9
+                  - 72.6
+                  - 66.5
+                  - 71.8
+                  - 70.8
+                  - 66.6
+              -   - 67.3
+                  - 75.7
+                  - 49.7
+                  - 70.3
+                  - 70.7
+                  - 49.5
+                  - 69.9
+                  - 68.8
+                  - 57.7
+                  - 63.8
+                  - 64.2
+                  - 66.5
+                  - 68.5
+                  - 52.7
+                  - 67.7
+                  - 66.0
+                  - 74.5
+                  - 65.8
+                  - 59.1
+                  - 67.2
+              -   - 65.9
+                  - 75.1
+                  - 71.4
+                  - 53.9
+                  - 59.9
+                  - 68.9
+                  - 58.0
+                  - 64.2
+                  - 67.1
+                  - 58.4
+                  - 52.4
+                  - 70.7
+                  - 60.9
+                  - 69.8
+                  - 48.6
+                  - 68.8
+                  - 73.3
+                  - 68.8
+                  - 62.3
+                  - 55.9
+              -   - 49.9
+                  - 56.3
+                  - 70.7
+                  - 62.8
+                  - 55.0
+                  - 65.7
+                  - 59.9
+                  - 66.8
+                  - 55.5
+                  - 57.1
+                  - 51.2
+                  - 59.4
+                  - 63.6
+                  - 49.8
+                  - 61.5
+                  - 71.3
+                  - 59.2
+                  - 73.6
+                  - 52.5
+                  - 67.7
+              -   - 56.2
+                  - 62.4
+                  - 59.0
+                  - 55.2
+                  - 57.4
+                  - 63.0
+                  - 66.6
+                  - 59.7
+                  - 66.4
+                  - 60.7
+                  - 54.2
+                  - 69.1
+                  - 62.7
+                  - 52.8
+                  - 55.6
+                  - 48.3
+                  - 51.4
+                  - 71.0
+                  - 62.1
+                  - 53.4
+              -   - 40.9
+                  - 40.0
+                  - 42.7
+                  - 49.2
+                  - 40.7
+                  - 26.7
+                  - 33.1
+                  - 43.6
+                  - 39.6
+                  - 24.6
+                  - 45.9
+                  - 42.5
+                  - 56.1
+                  - 36.6
+                  - 45.2
+                  - 31.3
+                  - 38.7
+                  - 46.4
+                  - 54.6
+                  - 38.0
+            dtype: float64
+            _is_array_list: true
+        kwargs:
+          positions:
+            - 0
+            - 1
+            - 2
+            - 3.5
+            - 4.5
+            - 5.5
+            - 7.0
+            - 8.0
+            - 9.0
+          widths: 0.6
+          patch_artist: true
+          medianprops:
+            color: black
+            linewidth: 0.5
+          flierprops:
+            marker: .
+            markersize: 2
+        timestamp: '2026-01-20T12:00:30.599934'
+    decorations:
+      - id: set_xticks_001
+        function: set_xticks
+        args:
+          - name: ticks
+            data:
+              - 1
+              - 4.5
+              - 8
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.607178'
+      - id: set_xticklabels_001
+        function: set_xticklabels
+        args:
+          - name: labels
+            data:
+              - Young
+              - Middle
+              - Older
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.607934'
+      - id: set_xlabel_001
+        function: set_xlabel
+        args:
+          - name: xlabel
+            data: Age Group
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.608360'
+      - id: set_ylabel_001
+        function: set_ylabel
+        args:
+          - name: ylabel
+            data: Score
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.609154'
+      - id: set_title_001
+        function: set_title
+        args:
+          - name: label
+            data: Memory Score
+        kwargs:
+          fontweight: bold
+        timestamp: '2026-01-20T12:00:30.609898'
+  ax_0_2:
+    calls:
+      - id: boxplot_002
+        function: boxplot
+        args:
+          - name: x
+            data:
+              -   - 72.2
+                  - 74.1
+                  - 71.6
+                  - 72.6
+                  - 68.6
+                  - 66.0
+                  - 68.7
+                  - 74.4
+                  - 83.4
+                  - 67.1
+                  - 70.8
+                  - 75.1
+                  - 78.2
+                  - 64.1
+                  - 70.1
+                  - 75.2
+                  - 72.5
+                  - 66.0
+                  - 66.4
+                  - 69.8
+              -   - 67.3
+                  - 62.1
+                  - 74.3
+                  - 76.1
+                  - 59.4
+                  - 79.5
+                  - 81.3
+                  - 67.7
+                  - 71.3
+                  - 52.4
+                  - 43.1
+                  - 64.8
+                  - 66.8
+                  - 67.7
+                  - 60.3
+                  - 71.9
+                  - 61.4
+                  - 70.6
+                  - 57.2
+                  - 60.4
+              -   - 51.2
+                  - 57.7
+                  - 40.0
+                  - 63.3
+                  - 43.8
+                  - 57.2
+                  - 49.6
+                  - 61.0
+                  - 62.9
+                  - 70.0
+                  - 60.5
+                  - 69.3
+                  - 65.3
+                  - 62.8
+                  - 54.9
+                  - 64.3
+                  - 59.1
+                  - 63.1
+                  - 57.7
+                  - 69.4
+              -   - 64.0
+                  - 72.3
+                  - 64.1
+                  - 75.6
+                  - 68.1
+                  - 74.4
+                  - 66.0
+                  - 67.6
+                  - 76.4
+                  - 63.3
+                  - 73.0
+                  - 65.9
+                  - 69.5
+                  - 66.2
+                  - 85.4
+                  - 66.3
+                  - 75.8
+                  - 62.9
+                  - 69.2
+                  - 65.7
+              -   - 57.8
+                  - 68.8
+                  - 64.6
+                  - 84.2
+                  - 53.3
+                  - 88.1
+                  - 73.7
+                  - 72.5
+                  - 62.0
+                  - 84.7
+                  - 72.5
+                  - 68.7
+                  - 94.7
+                  - 69.6
+                  - 63.9
+                  - 88.4
+                  - 73.4
+                  - 61.4
+                  - 67.4
+                  - 83.2
+              -   - 60.9
+                  - 56.9
+                  - 68.0
+                  - 55.8
+                  - 57.1
+                  - 41.7
+                  - 53.9
+                  - 64.4
+                  - 42.9
+                  - 80.5
+                  - 58.7
+                  - 53.2
+                  - 65.1
+                  - 66.3
+                  - 59.0
+                  - 59.0
+                  - 62.9
+                  - 53.3
+                  - 69.5
+                  - 55.3
+              -   - 78.9
+                  - 59.6
+                  - 57.3
+                  - 70.0
+                  - 75.9
+                  - 67.2
+                  - 54.5
+                  - 74.4
+                  - 68.3
+                  - 62.8
+                  - 78.5
+                  - 61.8
+                  - 74.7
+                  - 60.0
+                  - 60.0
+                  - 60.1
+                  - 48.4
+                  - 64.3
+                  - 61.7
+                  - 64.2
+              -   - 69.4
+                  - 46.2
+                  - 85.0
+                  - 52.6
+                  - 59.2
+                  - 63.6
+                  - 69.5
+                  - 64.4
+                  - 61.6
+                  - 50.5
+                  - 73.3
+                  - 73.1
+                  - 68.4
+                  - 55.9
+                  - 66.1
+                  - 52.4
+                  - 82.8
+                  - 47.9
+                  - 50.8
+                  - 54.5
+              -   - 57.6
+                  - 47.4
+                  - 46.3
+                  - 41.9
+                  - 48.0
+                  - 42.9
+                  - 60.5
+                  - 50.6
+                  - 60.7
+                  - 41.1
+                  - 37.0
+                  - 32.8
+                  - 36.8
+                  - 56.5
+                  - 47.7
+                  - 63.3
+                  - 36.4
+                  - 66.1
+                  - 39.0
+                  - 31.3
+            dtype: float64
+            _is_array_list: true
+        kwargs:
+          positions:
+            - 0
+            - 1
+            - 2
+            - 3.5
+            - 4.5
+            - 5.5
+            - 7.0
+            - 8.0
+            - 9.0
+          widths: 0.6
+          patch_artist: true
+          medianprops:
+            color: black
+            linewidth: 0.5
+          flierprops:
+            marker: .
+            markersize: 2
+        timestamp: '2026-01-20T12:00:30.757468'
+    decorations:
+      - id: set_xticks_002
+        function: set_xticks
+        args:
+          - name: ticks
+            data:
+              - 1
+              - 4.5
+              - 8
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.760569'
+      - id: set_xticklabels_002
+        function: set_xticklabels
+        args:
+          - name: labels
+            data:
+              - Young
+              - Middle
+              - Older
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.761455'
+      - id: set_xlabel_002
+        function: set_xlabel
+        args:
+          - name: xlabel
+            data: Age Group
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.761773'
+      - id: set_ylabel_002
+        function: set_ylabel
+        args:
+          - name: ylabel
+            data: Score
+        kwargs: {}
+        timestamp: '2026-01-20T12:00:30.761965'
+      - id: set_title_002
+        function: set_title
+        args:
+          - name: label
+            data: Executive Function
+        kwargs:
+          fontweight: bold
+        timestamp: '2026-01-20T12:00:30.762615'
